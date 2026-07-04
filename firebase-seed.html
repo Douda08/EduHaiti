@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- © 2026 Jameson Dominique — EduHaïti — Propriété intellectuelle protégée -->
+  <!-- Reproduction interdite sans autorisation écrite de l'auteur -->
+  <meta name="author" content="Jameson Dominique">
+  <meta name="copyright" content="© 2026 Jameson Dominique">
+  <meta name="robots" content="noindex, nofollow, noarchive, nositelinkssearchbox">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EduHaïti — Initialisation Firebase</title>
+<script src="js/firebase-config.js"></script>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',Arial,sans-serif;background:#0F172A;color:#E2E8F0;min-height:100vh;padding:32px 24px}
+  h1{font-size:22px;font-weight:900;color:#60A5FA;margin-bottom:8px}
+  .sub{font-size:13px;color:#94A3B8;margin-bottom:28px}
+  .card{background:#1E293B;border:1px solid #334155;border-radius:12px;padding:24px;margin-bottom:20px}
+  .card h2{font-size:14px;font-weight:700;color:#FBBF24;margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px}
+  .btn{padding:10px 24px;border:none;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;transition:.18s}
+  .btn-blue{background:#3B82F6;color:#fff} .btn-blue:hover{background:#2563EB}
+  .btn-green{background:#10B981;color:#fff} .btn-green:hover{background:#059669}
+  .btn-red{background:#EF4444;color:#fff} .btn-red:hover{background:#DC2626}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  #log{background:#0F172A;border:1px solid #1E293B;border-radius:8px;padding:16px;font-family:monospace;font-size:12px;height:380px;overflow-y:auto;margin-top:16px;line-height:1.6}
+  .ok{color:#34D399} .err{color:#F87171} .info{color:#60A5FA} .warn{color:#FBBF24}
+  .step{margin-bottom:2px}
+  .prog-bar{height:6px;background:#1E293B;border-radius:3px;margin:12px 0;overflow:hidden}
+  .prog-fill{height:100%;background:linear-gradient(to right,#3B82F6,#10B981);width:0%;transition:width .3s;border-radius:3px}
+  .badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;margin-left:6px}
+  .badge-warn{background:#78350F;color:#FDE68A}
+  .alert-info{background:#1E3A5F;border:1px solid #3B82F6;color:#93C5FD;padding:12px 16px;border-radius:8px;font-size:13px;margin-bottom:12px}
+</style>
+</head>
+<body>
+
+<h1>🏫 EduHaïti — Initialisation Firebase</h1>
+<p class="sub">
+  Utilisez cette page <strong>une seule fois</strong> pour créer les comptes démo dans Firebase Auth + Firestore.
+  <span class="badge badge-warn">⚠ Réservé à l'administrateur</span>
+</p>
+
+<div class="card">
+  <h2>📋 Instructions</h2>
+  <div class="alert-info">
+    ℹ️ Cette page crée les <strong>comptes Firebase Auth</strong> ET les <strong>documents Firestore</strong>.
+    Après l'import, les boutons démo de <code>plateforme.html</code> fonctionneront avec Firebase.
+  </div>
+  <ol style="font-size:13px;color:#94A3B8;line-height:2;padding-left:20px;margin-top:12px">
+    <li>Connectez-vous avec votre compte <strong style="color:#FBBF24">Super Admin Firebase</strong> (console Firebase)</li>
+    <li>Cliquez <strong style="color:#34D399">"Importer données DEMO"</strong></li>
+    <li>Attendez la confirmation — puis ouvrez <code>plateforme.html</code></li>
+    <li><strong>Ne relancez pas</strong> l'import sans avoir vidé Firestore d'abord</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>🔐 Connexion Admin</h2>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+    <input id="seed-email" type="email" placeholder="votre-admin@email.com"
+      style="flex:1;min-width:200px;padding:9px 12px;background:#0F172A;border:1px solid #334155;border-radius:8px;color:#E2E8F0;font-size:13px"/>
+    <input id="seed-pwd" type="password" placeholder="Mot de passe admin"
+      style="flex:1;min-width:160px;padding:9px 12px;background:#0F172A;border:1px solid #334155;border-radius:8px;color:#E2E8F0;font-size:13px"/>
+    <button class="btn btn-blue" id="btn-signin" onclick="doSignIn()">Se connecter</button>
+  </div>
+  <div id="auth-status" style="font-size:13px;color:#94A3B8">Non connecté</div>
+</div>
+
+<div class="card">
+  <h2>🗄️ Import Firebase Auth + Firestore</h2>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn btn-green" id="btn-seed"  onclick="runSeed()"  disabled>⬆ Importer données DEMO</button>
+    <button class="btn btn-red"   id="btn-clear" onclick="clearData()" disabled style="opacity:.6">🗑 Vider Firestore</button>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="prog"></div></div>
+  <div id="log"><span class="info step">En attente de connexion…</span></div>
+</div>
+
+<script src="js/plateforme.js"></script>
+<script type="module">
+import { initializeApp }
+  from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js';
+import {
+  getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword
+} from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js';
+import {
+  getFirestore, collection, doc, setDoc, getDocs, deleteDoc
+} from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js';
+import { getAnalytics }
+  from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-analytics.js';
+
+const app  = initializeApp(window.FIREBASE_CONFIG);
+const auth = getAuth(app);
+const db   = getFirestore(app);
+try { getAnalytics(app); } catch(_){}
+
+function log(msg, cls) {
+  var el = document.getElementById('log');
+  var d  = document.createElement('div');
+  d.className = 'step ' + (cls||'info');
+  d.textContent = '[' + new Date().toLocaleTimeString('fr-HT') + '] ' + msg;
+  el.appendChild(d); el.scrollTop = el.scrollHeight;
+}
+function setProgress(pct) {
+  document.getElementById('prog').style.width = pct + '%';
+}
+
+window.doSignIn = function() {
+  var email = document.getElementById('seed-email').value.trim();
+  var pwd   = document.getElementById('seed-pwd').value;
+  if(!email||!pwd){ log('Email et mot de passe requis.','err'); return; }
+  document.getElementById('btn-signin').disabled = true;
+  signInWithEmailAndPassword(auth, email, pwd)
+    .then(function(c){
+      document.getElementById('auth-status').innerHTML =
+        '<span style="color:#34D399">✓ Connecté : ' + c.user.email + '</span>';
+      document.getElementById('btn-seed').disabled  = false;
+      document.getElementById('btn-clear').disabled = false;
+      log('Connecté en tant que ' + c.user.email, 'ok');
+    })
+    .catch(function(e){
+      document.getElementById('auth-status').innerHTML =
+        '<span style="color:#F87171">✗ ' + e.message + '</span>';
+      document.getElementById('btn-signin').disabled = false;
+      log('Erreur : ' + e.message, 'err');
+    });
+};
+
+// Comptes démo à créer dans Firebase Auth
+const DEMO_ACCOUNTS = [
+  { email:'admin@plateforme.ht',   pwd:'Edu2026!' },
+  { email:'directeur@ndj.edu.ht',  pwd:'Edu2026!' },
+  { email:'secretaire@ndj.edu.ht', pwd:'Edu2026!' },
+  { email:'jcadet@ndj.edu.ht',     pwd:'Edu2026!' },
+  { email:'pparent@ndj.edu.ht',    pwd:'Edu2026!' },
+  { email:'djameson@ndj.edu.ht',   pwd:'Edu2026!' },
+  { email:'dir@lpg.edu.ht',        pwd:'Edu2026!' },
+  { email:'sec@lpg.edu.ht',        pwd:'Edu2026!' }
+];
+
+window.runSeed = async function() {
+  document.getElementById('btn-seed').disabled  = true;
+  document.getElementById('btn-clear').disabled = true;
+  document.getElementById('log').innerHTML = '';
+  setProgress(0);
+
+  var D = window.DEMO;
+  if(!D){ log('DEMO non disponible.','err'); return; }
+
+  var adminEmail = document.getElementById('seed-email').value.trim();
+  var adminPwd   = document.getElementById('seed-pwd').value;
+
+  // ── Étape 1 : Créer les comptes Firebase Auth ──
+  log('━━━ Étape 1/2 : Firebase Auth ━━━', 'warn');
+  var authOk = 0;
+  for (var acc of DEMO_ACCOUNTS) {
+    try {
+      await createUserWithEmailAndPassword(auth, acc.email, acc.pwd);
+      log('  ✓ Créé : ' + acc.email, 'ok');
+      authOk++;
+    } catch(e) {
+      if (e.code === 'auth/email-already-in-use') {
+        log('  ⚠ Existe déjà : ' + acc.email, 'warn');
+        authOk++;
+      } else {
+        log('  ✗ ' + acc.email + ' — ' + e.message, 'err');
+      }
+    }
+    // Re-connecter l'admin (createUser change le currentUser)
+    try { await signInWithEmailAndPassword(auth, adminEmail, adminPwd); } catch(_){}
+    setProgress(Math.round((DEMO_ACCOUNTS.indexOf(acc)+1) / DEMO_ACCOUNTS.length * 40));
+  }
+  log('Auth : ' + authOk + '/' + DEMO_ACCOUNTS.length + ' comptes OK', 'ok');
+
+  // ── Étape 2 : Import Firestore ─────────────────
+  log('━━━ Étape 2/2 : Firestore ━━━', 'warn');
+  var cols = [
+    { name:'tenants',     data: D.tenants     || [] },
+    { name:'users',       data: D.users        || [] },
+    { name:'classes',     data: D.classes      || [] },
+    { name:'eleves',      data: D.eleves       || [] },
+    { name:'matieres',    data: D.matieres     || [] },
+    { name:'evaluations', data: D.evaluations  || [] },
+    { name:'notes',       data: D.notes        || [] },
+    { name:'reunions',    data: D.reunions     || [] },
+    { name:'messages',    data: D.messages     || [] }
+  ];
+  var total = cols.reduce(function(s,c){ return s+c.data.length; }, 0);
+  var done  = 0;
+  log('Total documents : ' + total, 'info');
+
+  for (var col of cols) {
+    log('Collection : ' + col.name + ' (' + col.data.length + ' docs)', 'info');
+    for (var item of col.data) {
+      try {
+        var id   = String(item.id);
+        var data = Object.assign({}, item);
+        delete data.id; delete data.pwd;
+        await setDoc(doc(db, col.name, id), data);
+        done++;
+        setProgress(40 + Math.round(done / total * 60));
+      } catch(e2) {
+        log('  ✗ doc ' + item.id + ' : ' + e2.message, 'err');
+      }
+    }
+    log('  ✓ ' + col.name + ' importé', 'ok');
+  }
+
+  setProgress(100);
+  log('', 'info');
+  log('╔══════════════════════════════════════════════════════╗', 'ok');
+  log('║  Import terminé !  Auth + Firestore opérationnels. ║', 'ok');
+  log('║  Ouvrez plateforme.html et testez les comptes démo. ║', 'ok');
+  log('╚══════════════════════════════════════════════════════╝', 'ok');
+  document.getElementById('btn-seed').disabled  = false;
+  document.getElementById('btn-clear').disabled = false;
+};
+
+window.clearData = async function() {
+  if(!confirm('Supprimer TOUTES les données Firestore ? (Les comptes Auth restent)')) return;
+  document.getElementById('log').innerHTML = '';
+  var names = ['tenants','users','classes','eleves','matieres','evaluations','notes','reunions','messages'];
+  log('Suppression en cours…', 'warn');
+  for (var name of names) {
+    var snap = await getDocs(collection(db, name));
+    for (var d of snap.docs) { await deleteDoc(d.ref).catch(console.warn); }
+    log('  ✓ ' + name + ' vidé (' + snap.size + ' docs)', 'warn');
+  }
+  log('═══ Collections vidées ═══', 'warn');
+};
+</script>
+</body>
+</html>

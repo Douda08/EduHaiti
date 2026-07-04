@@ -1,0 +1,175 @@
+// ═══════════════════════════════════════════════════════════════
+// firestore.rules — EduHaïti — Règles de sécurité Firestore
+// Jameson DOMINIQUE & P. Durell Naguiby PIERRE
+// IUS-FST · Licence en Sciences Informatiques · 2025-2026
+// ═══════════════════════════════════════════════════════════════
+//
+// Copiez ce fichier dans la console Firebase :
+//   Firestore Database → Règles → Coller le contenu → Publier
+//
+// OU via Firebase CLI :
+//   firebase deploy --only firestore:rules
+// ═══════════════════════════════════════════════════════════════
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ─── Fonctions utilitaires ─────────────────────────────────
+
+    // L'utilisateur est authentifié
+    function isAuth() {
+      return request.auth != null;
+    }
+
+    // Récupérer le profil Firestore de l'utilisateur connecté
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    // Rôle de l'utilisateur
+    function userRole() {
+      return userDoc().role;
+    }
+
+    // Tenant ID de l'utilisateur
+    function userTenant() {
+      return userDoc().tenant_id;
+    }
+
+    // Super administrateur (accès total)
+    function isSuperAdmin() {
+      return isAuth() && userRole() == 'super_admin';
+    }
+
+    // Directeur ou Secrétaire (gestion de leur établissement)
+    function isStaff() {
+      return isAuth() && userRole() in ['directeur', 'secretaire'];
+    }
+
+    // Enseignant
+    function isEnseignant() {
+      return isAuth() && userRole() == 'enseignant';
+    }
+
+    // Parent ou Élève (lecture seule de leur tenant)
+    function isReadOnly() {
+      return isAuth() && userRole() in ['parent', 'eleve'];
+    }
+
+    // Appartient au même établissement
+    function sameTenant(docTenantId) {
+      return userTenant() == docTenantId;
+    }
+
+    // ─── Tenants (établissements scolaires) ───────────────────
+    match /tenants/{tenantId} {
+      allow read:  if isAuth();
+      allow write: if isSuperAdmin();
+    }
+
+    // ─── Utilisateurs ─────────────────────────────────────────
+    match /users/{userId} {
+      // Tout utilisateur authentifié peut lire son propre profil
+      allow read: if isAuth() && (
+        request.auth.uid == userId ||
+        isSuperAdmin() ||
+        (isStaff() && sameTenant(resource.data.tenant_id))
+      );
+      // Seul le Super Admin peut créer/modifier/supprimer des utilisateurs
+      allow create, delete: if isSuperAdmin();
+      // Un utilisateur peut modifier son propre profil (ex: changer mot de passe)
+      allow update: if isAuth() && (
+        request.auth.uid == userId || isSuperAdmin()
+      );
+    }
+
+    // ─── Classes ──────────────────────────────────────────────
+    match /classes/{classId} {
+      allow read:  if isAuth() && (
+        isSuperAdmin() || sameTenant(resource.data.tenant_id)
+      );
+      allow write: if isSuperAdmin() || (
+        isStaff() && sameTenant(request.resource.data.tenant_id)
+      );
+    }
+
+    // ─── Élèves ───────────────────────────────────────────────
+    match /eleves/{eleveId} {
+      allow read:  if isAuth() && (
+        isSuperAdmin() || sameTenant(resource.data.tenant_id)
+      );
+      allow create, update: if isSuperAdmin() || (
+        isStaff() && sameTenant(request.resource.data.tenant_id)
+      );
+      // Seul le Super Admin peut supprimer définitivement
+      allow delete: if isSuperAdmin();
+    }
+
+    // ─── Matières ─────────────────────────────────────────────
+    match /matieres/{matiereId} {
+      allow read:  if isAuth() && (
+        isSuperAdmin() || sameTenant(resource.data.tenant_id)
+      );
+      allow write: if isSuperAdmin() || (
+        isStaff() && sameTenant(request.resource.data.tenant_id)
+      );
+    }
+
+    // ─── Évaluations ──────────────────────────────────────────
+    match /evaluations/{evalId} {
+      allow read: if isAuth() && (
+        isSuperAdmin() || sameTenant(resource.data.tenant_id)
+      );
+      // Secrétaire, Enseignant peuvent créer/modifier les évaluations
+      allow create, update: if isSuperAdmin() || (
+        (isStaff() || isEnseignant()) &&
+        sameTenant(request.resource.data.tenant_id)
+      );
+      allow delete: if isSuperAdmin();
+    }
+
+    // ─── Notes ────────────────────────────────────────────────
+    match /notes/{noteId} {
+      allow read: if isAuth() && (
+        isSuperAdmin() || sameTenant(resource.data.tenant_id)
+      );
+      // Secrétaire et Enseignant peuvent saisir des notes
+      allow create, update: if isSuperAdmin() || (
+        (isStaff() || isEnseignant()) &&
+        sameTenant(request.resource.data.tenant_id)
+      );
+      allow delete: if isSuperAdmin();
+    }
+
+    // ─── Réunions ─────────────────────────────────────────────
+    match /reunions/{reunionId} {
+      allow read:  if isAuth() && (
+        isSuperAdmin() || sameTenant(resource.data.tenant_id)
+      );
+      allow write: if isSuperAdmin() || (
+        isStaff() && sameTenant(request.resource.data.tenant_id)
+      );
+    }
+
+    // ─── Messages ─────────────────────────────────────────────
+    match /messages/{messageId} {
+      allow read: if isAuth() && (
+        isSuperAdmin() ||
+        resource.data.expediteur_id == request.auth.uid ||
+        resource.data.destinataire_id == request.auth.uid ||
+        sameTenant(resource.data.tenant_id)
+      );
+      allow create: if isAuth() && sameTenant(request.resource.data.tenant_id);
+      allow update, delete: if isSuperAdmin() || (
+        isAuth() && resource.data.expediteur_id == request.auth.uid
+      );
+    }
+
+    // ─── Règle par défaut : refus ─────────────────────────────
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

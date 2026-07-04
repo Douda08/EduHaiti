@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- © 2026 Jameson Dominique — EduHaïti — Propriété intellectuelle protégée -->
+  <!-- Reproduction interdite sans autorisation écrite de l'auteur -->
+  <meta name="author" content="Jameson Dominique">
+  <meta name="copyright" content="© 2026 Jameson Dominique">
+  <meta name="robots" content="noindex, nofollow, noarchive, nositelinkssearchbox">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<title>EduHaïti — Gestion Scolaire Multi-Établissements</title>
+<!-- EmailJS — envoi d'emails côté client sans backend -->
+<link rel="stylesheet" href="css/plateforme.css">
+<!-- Firebase SDK (ES Module — doit être avant plateforme.js) -->
+<script src="js/firebase-config.js"></script>
+  <script type="module" src="js/firebase-init.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+<!-- ═══ PAGE LOGIN ═══ -->
+<div id="pg-login" class="page active">
+  <!-- ── HEADER UNIFIÉ : barre républicaine + nav ── -->
+  <div class="site-header">
+  <div class="republic-bar">
+    <div class="rb-left">
+      <!-- Armoiries simplifiées République d'Haïti -->
+      <svg class="rb-arms" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="50" cy="80" rx="36" ry="12" fill="#1B6B1B"/>
+  <rect x="46.5" y="24" width="7" height="54" fill="#8B6213" rx="2"/>
+  <line x1="46.5" y1="35" x2="53.5" y2="35" stroke="#6B4A0A" stroke-width="0.6"/>
+  <line x1="46.5" y1="44" x2="53.5" y2="44" stroke="#6B4A0A" stroke-width="0.6"/>
+  <line x1="46.5" y1="53" x2="53.5" y2="53" stroke="#6B4A0A" stroke-width="0.6"/>
+  <ellipse cx="50" cy="23" rx="7" ry="4.5" fill="#D21034"/>
+  <path d="M43,23 Q50,15 57,23" fill="#D21034"/>
+  <ellipse cx="50" cy="23" rx="7" ry="3" fill="#B00D20"/>
+  <path d="M50,24 Q36,18 28,22 Q38,19 50,24" fill="#2E7D32"/>
+  <path d="M50,24 Q64,18 72,22 Q62,19 50,24" fill="#2E7D32"/>
+  <path d="M50,24 Q34,14 26,12 Q38,16 50,24" fill="#237023"/>
+  <path d="M50,24 Q66,14 74,12 Q62,16 50,24" fill="#237023"/>
+  <path d="M50,24 Q38,10 36,5 Q44,14 50,24" fill="#2E7D32"/>
+  <path d="M50,24 Q62,10 64,5 Q56,14 50,24" fill="#2E7D32"/>
+  <path d="M50,24 Q44,8 44,3 Q47,13 50,24" fill="#237023"/>
+  <path d="M50,24 Q56,8 56,3 Q53,13 50,24" fill="#237023"/>
+  <line x1="25" y1="30" x2="25" y2="62" stroke="#8B4513" stroke-width="1.5"/>
+  <rect x="25" y="30" width="11" height="7" fill="#00209F"/>
+  <rect x="25" y="37" width="11" height="7" fill="#D21034"/>
+  <line x1="17" y1="34" x2="20" y2="63" stroke="#8B4513" stroke-width="1.5"/>
+  <rect x="17" y="34" width="9" height="5.5" fill="#D21034"/>
+  <rect x="17" y="39.5" width="9" height="5.5" fill="#00209F"/>
+  <line x1="10" y1="38" x2="14" y2="64" stroke="#8B4513" stroke-width="1.5"/>
+  <rect x="10" y="38" width="8" height="5" fill="#00209F"/>
+  <rect x="10" y="43" width="8" height="5" fill="#D21034"/>
+  <line x1="75" y1="30" x2="75" y2="62" stroke="#8B4513" stroke-width="1.5"/>
+  <rect x="64" y="30" width="11" height="7" fill="#00209F"/>
+  <rect x="64" y="37" width="11" height="7" fill="#D21034"/>
+  <line x1="83" y1="34" x2="80" y2="63" stroke="#8B4513" stroke-width="1.5"/>
+  <rect x="74" y="34" width="9" height="5.5" fill="#D21034"/>
+  <rect x="74" y="39.5" width="9" height="5.5" fill="#00209F"/>
+  <line x1="90" y1="38" x2="86" y2="64" stroke="#8B4513" stroke-width="1.5"/>
+  <rect x="82" y="38" width="8" height="5" fill="#00209F"/>
+  <rect x="82" y="43" width="8" height="5" fill="#D21034"/>
+  <rect x="11" y="63" width="22" height="8" rx="3" fill="#C8960C"/>
+  <rect x="11" y="62" width="22" height="3" rx="2" fill="#E0AC0A"/>
+  <circle cx="16" cy="73" r="5" fill="none" stroke="#8B6914" stroke-width="2"/>
+  <circle cx="28" cy="73" r="5" fill="none" stroke="#8B6914" stroke-width="2"/>
+  <circle cx="16" cy="73" r="2" fill="#8B6914"/>
+  <circle cx="28" cy="73" r="2" fill="#8B6914"/>
+  <rect x="67" y="63" width="22" height="8" rx="3" fill="#C8960C"/>
+  <rect x="67" y="62" width="22" height="3" rx="2" fill="#E0AC0A"/>
+  <circle cx="72" cy="73" r="5" fill="none" stroke="#8B6914" stroke-width="2"/>
+  <circle cx="84" cy="73" r="5" fill="none" stroke="#8B6914" stroke-width="2"/>
+  <circle cx="72" cy="73" r="2" fill="#8B6914"/>
+  <circle cx="84" cy="73" r="2" fill="#8B6914"/>
+  <circle cx="11" cy="62" r="2.5" fill="#333"/>
+  <circle cx="15.5" cy="62" r="2.5" fill="#333"/>
+  <circle cx="13.2" cy="58.5" r="2.5" fill="#333"/>
+  <circle cx="89" cy="62" r="2.5" fill="#333"/>
+  <circle cx="84.5" cy="62" r="2.5" fill="#333"/>
+  <circle cx="86.8" cy="58.5" r="2.5" fill="#333"/>
+  <ellipse cx="50" cy="71" rx="6" ry="3.5" fill="#00209F"/>
+  <rect x="44" y="67.5" width="12" height="7" fill="#D21034"/>
+  <ellipse cx="50" cy="74.5" rx="6" ry="3.5" fill="#00209F"/>
+  <path d="M16,84 Q50,79 84,84 Q50,89 16,84Z" fill="#F5F0DC" stroke="#C8960C" stroke-width="0.8"/>
+  <text x="50" y="86.5" text-anchor="middle" font-size="5.8" font-family="Georgia,serif" fill="#1A1A00" font-weight="bold" letter-spacing="0.2">L'UNION FAIT LA FORCE</text>
+</svg>
+      <div class="rb-gov">
+        <div class="rb-title" data-i18n="rb.title">RÉPUBLIQUE D'HAÏTI</div>
+        <div class="rb-sub" data-i18n="rb.sub">Système National de Gestion Éducative</div>
+      </div>
+    </div>
+    <div class="rb-right">
+      <div class="rb-motto" data-i18n="rb.motto">Liberté · Égalité · Fraternité</div>
+      <!-- Bouton thème sombre/clair -->
+      <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()" title="Thème sombre / clair"><span id="theme-icon">🌙</span></button>
+      <!-- Sélecteur de langue FR / Kreyòl -->
+      <div class="lang-sw">
+        <button class="lang-btn" onclick="toggleLangDrop(event)">🇭🇹 <span id="lang-label">FR</span> ▾</button>
+        <div class="lang-drop" id="lang-drop">
+          <div class="lang-opt sel" id="lo-fr" onclick="setLang('fr')"><span class="flag">🇫🇷</span>Français</div>
+          <div class="lang-opt" id="lo-cr" onclick="setLang('cr')"><span class="flag">🇭🇹</span>Kreyòl ayisyen</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ── NAV BLEUE MENFP ── -->
+  <nav class="site-nav">
+    <a class="nav-brand" href="index.html" title="Retour à l'accueil EduHaïti">
+      <span class="nav-pill">EduHaïti</span>
+      <span class="nav-tagline" data-i18n="nav.tagline">Gestion Scolaire</span>
+    </a>
+    <div class="nav-links">
+      <a href="#" data-i18n="nav.inscription" onclick="navigate('pg-ecole');return false">Inscrire une école</a>
+      <a href="#" class="btn-nav" data-i18n="nav.connexion" onclick="document.getElementById('inp-email').focus();return false">Connexion →</a>
+    </div>
+  </nav>
+  </div><!-- /.site-header -->
+  <div class="flag-strip" style="display:none"></div>
+  <div class="hero">
+    <!-- Décoration école en arrière-plan -->
+    <div class="hero-school-bg">
+      <svg width="640" height="480" viewBox="0 0 380 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="380" height="300" rx="16" fill="#fff"/>
+        <rect y="230" width="380" height="70" fill="#2D5016"/>
+        <rect x="60" y="110" width="260" height="130" fill="#F8F4E8"/>
+        <polygon points="40,115 190,52 340,115" fill="#D21034"/>
+        <rect x="178" y="28" width="3" height="78" fill="#8B7355"/>
+        <rect x="181" y="28" width="26" height="10" fill="#00209F"/>
+        <rect x="181" y="38" width="26" height="10" fill="#D21034"/>
+        <rect x="90" y="128" width="34" height="28" rx="4" fill="#93C5FD"/>
+        <rect x="145" y="128" width="34" height="28" rx="4" fill="#93C5FD"/>
+        <rect x="250" y="128" width="34" height="28" rx="4" fill="#93C5FD"/>
+        <rect x="305" y="128" width="34" height="28" rx="4" fill="#93C5FD"/>
+        <rect x="167" y="178" width="46" height="62" rx="4" fill="#7C5533"/>
+        <circle cx="191" cy="210" r="3" fill="#D4AF37"/>
+        <rect x="100" y="168" width="72" height="20" rx="3" fill="#00209F"/>
+        <text x="136" y="183" text-anchor="middle" fill="white" font-size="9" font-weight="bold">ÉCOLE</text>
+        <rect x="208" y="168" width="70" height="20" rx="3" fill="#D21034"/>
+        <text x="243" y="183" text-anchor="middle" fill="white" font-size="9" font-weight="bold">NDJ</text>
+        <rect x="22" y="195" width="5" height="45" fill="#6B4226"/>
+        <ellipse cx="24" cy="190" rx="17" ry="11" fill="#2D7A2D"/>
+        <rect x="352" y="190" width="5" height="48" fill="#6B4226"/>
+        <ellipse cx="354" cy="185" rx="17" ry="11" fill="#2D7A2D"/>
+        <circle cx="130" cy="244" r="9" fill="#FDBCB4"/><rect x="125" y="253" width="11" height="18" rx="3" fill="#00209F"/>
+        <circle cx="160" cy="242" r="9" fill="#8D5524"/><rect x="155" y="251" width="11" height="20" rx="3" fill="#D21034"/>
+        <circle cx="215" cy="243" r="9" fill="#C68642"/><rect x="210" y="252" width="11" height="19" rx="3" fill="#00209F"/>
+        <circle cx="248" cy="246" r="9" fill="#FDBCB4"/><rect x="243" y="255" width="11" height="17" rx="3" fill="#D21034"/>
+        <circle cx="328" cy="46" r="20" fill="#FBBF24" opacity=".85"/>
+      </svg>
+    </div>
+    <!-- Contenu hero gauche -->
+    <div class="hero-left">
+      <div class="hero-tag" style="background:rgba(255,209,0,.18);color:#FFD100;border:1px solid rgba(255,209,0,.35)" data-i18n="hero.tag">🇭🇹 Plateforme nationale haïtienne</div>
+      <h1 class="hero-h1" data-i18n="hero.h1">Gestion Scolaire<br><span data-i18n="hero.h1span" style="color:#FFD100">Multi-Établissements</span></h1>
+      <p class="hero-desc" data-i18n="hero.desc">Une solution complète pour numériser, centraliser et simplifier l'administration de vos établissements scolaires en Haïti — inscriptions, notes, bulletins et plus.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-hero1" style="background:#FFD100;color:#00209F;font-weight:900" data-i18n="hero.cta1" onclick="navigate('pg-ecole');return false">Inscrire mon école</a>
+        <a href="#" class="btn-hero2" data-i18n="hero.cta2" onclick="document.getElementById('inp-email').focus();return false">Se connecter</a>
+      </div>
+    </div>
+    <!-- Login card dans hero-right (style MENFP) -->
+    <div class="hero-right">
+      <div class="login-card">
+        <div class="lc-title" data-i18n="login.titre">Connexion</div>
+        <div class="lc-sub" data-i18n="login.sub">Accédez à votre espace scolaire</div>
+        <div class="alert alert-danger" id="login-err"></div>
+        <div class="fg"><label data-i18n="login.email">Adresse e-mail</label><input type="email" id="inp-email" placeholder="egzanp: dominique@gmail.com" autocomplete="email"></div>
+        <div class="fg"><label data-i18n="login.pwd">Mot de passe</label><div class="pwd-wrap"><input type="password" id="inp-pwd" placeholder="••••••••" autocomplete="current-password"><button type="button" class="pwd-eye" onclick="togglePwd(this)" title="Afficher/Masquer" aria-label="Voir le mot de passe"><svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+        <button class="btn-primary" id="btn-login" onclick="doLogin()" data-i18n="login.btn">Se connecter →</button>
+        <div style="text-align:center;margin-top:10px">
+          <a href="#" onclick="showForgotPwd();return false" style="font-size:12px;color:var(--blue);text-decoration:none;font-weight:600" data-i18n="login.oublie">Mot de passe oublié ?</a>
+        </div>
+        <div class="demo-sect">
+          <div class="demo-label" data-i18n="login.demo">Comptes démo (mot de passe: Edu2026!)</div>
+          <button class="demo-btn db-admin" onclick="fillDemo('admin@plateforme.ht')"><strong>Super Admin</strong><span data-i18n="demo.admin">Accès total</span></button>
+          <button class="demo-btn db-dir" onclick="fillDemo('directeur@ndj.edu.ht')"><strong>Directeur</strong><span>NDJ Jacmel</span></button>
+          <button class="demo-btn db-sec" onclick="fillDemo('secretaire@ndj.edu.ht')"><strong>Secrétaire</strong><span>NDJ Jacmel</span></button>
+          <button class="demo-btn db-ens" onclick="fillDemo('jcadet@ndj.edu.ht')"><strong>Enseignant</strong><span>NDJ Jacmel</span></button>
+          <button class="demo-btn db-par" onclick="fillDemo('pparent@ndj.edu.ht')"><strong>Parent</strong><span data-i18n="demo.parent">Bulletins seulement</span></button>
+          <button class="demo-btn db-elv" onclick="fillDemo('djameson@ndj.edu.ht')"><strong>Élève</strong><span data-i18n="demo.eleve">Bulletins seulement</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="features">
+    <div class="sec-hd"><h2 data-i18n="feat.h2">Tout ce dont votre école a besoin</h2><p data-i18n="feat.sub">Une plateforme moderne pour gérer chaque aspect de votre établissement</p></div>
+    <div class="feat-grid">
+      <div class="feat-card"><div class="feat-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#00209F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><h3 data-i18n="feat.c1.h">Multi-établissements</h3><p data-i18n="feat.c1.p">Gérez plusieurs écoles depuis un seul tableau de bord avec isolation complète des données.</p></div>
+      <div class="feat-card"><div class="feat-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D21034" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3 data-i18n="feat.c2.h">6 rôles distincts</h3><p data-i18n="feat.c2.p">Super Admin, Directeur, Secrétaire, Enseignant, Parent et Élève — chacun avec ses permissions.</p></div>
+      <div class="feat-card"><div class="feat-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#00209F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><h3 data-i18n="feat.c3.h">Bulletins automatiques</h3><p data-i18n="feat.c3.p">Génération automatique des bulletins avec moyennes, rangs et appréciations personnalisées.</p></div>
+      <div class="feat-card"><div class="feat-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D21034" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div><h3 data-i18n="feat.c4.h">Sécurité avancée</h3><p data-i18n="feat.c4.p">JWT, bcrypt, Row-Level Security PostgreSQL — vos données protégées à tous les niveaux.</p></div>
+      <div class="feat-card"><div class="feat-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#00209F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="3"/></svg></div><h3 data-i18n="feat.c5.h">Interface moderne</h3><p data-i18n="feat.c5.p">Design responsive, rapide et intuitif accessible depuis n'importe quel appareil.</p></div>
+      <div class="feat-card"><div class="feat-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D21034" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3" fill="#D21034" fill-opacity="0.2"/></svg></div><h3 data-i18n="feat.c6.h">Fait pour Haïti</h3><p data-i18n="feat.c6.p">Conçu pour le système éducatif haïtien, en français, adapté au terrain local.</p></div>
+    </div>
+  </div>
+  <div class="site-footer">
+    <div style="margin-bottom:12px">
+      <strong style="font-size:20px;letter-spacing:.5px">EduHaïti</strong>
+    </div>
+    <p data-i18n="footer.copy">© 2026 EduHaïti — Gestion Scolaire Multi-Établissements · Tous droits réservés</p>
+  </div>
+</div>
+<!-- ═══ PAGE ÉCOLE ═══ -->
+<div id="pg-ecole" class="page">
+  <!-- ── HEADER UNIFIÉ identique à l'accueil ── -->
+  <div class="site-header">
+  <div class="republic-bar">
+    <div class="rb-left">
+      <svg class="rb-arms" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="50" cy="80" rx="36" ry="12" fill="#1B6B1B"/>
+  <rect x="46.5" y="24" width="7" height="54" fill="#8B6213" rx="2"/>
+  <line x1="46.5" y1="35" x2="53.5" y2="35" stroke="#6B4A0A" stroke-width="0.6"/>
+  <line x1="46.5" y1="44" x2="53.5" y2="44" stroke="#6B4A0A" stroke-width="0.6"/>
+  <line x1="46.5" y1="53" x2="53.5" y2="53" stroke="#6B4A0A" stroke-width="0.6"/>
+  <ellipse cx="50" cy="23" rx="7" ry="4.5" fill="#D21034"/>
+  <path d="M43,23 Q50,15 57,23" fill="#D21034"/>
+  <ellipse cx="50" cy="23" rx="7" ry="3" fill="#B00D20"/>
+  <path d="M50,24 Q36,18 28,22 Q38,19 50,24" fill="#2E7D32"/>
+  <path d="M50,24 Q64,18 72,22 Q62,19 50,24" fill="#2E7D32"/>
+  <path d="M50,24 Q34,14 26,12 Q38,16 50,24" fill="#237023"/>
+  <path d="M50,24 Q66,14 74,12 Q62,16 50,24" fill="#237023"/>
+  <path d="M50,24 Q38,10 36,5 Q44,14 50,24" fill="#2E7D32"/>
+  <path d="M50,24 Q62,10 64,5 Q56,14 50,24" fill="#2E7D32"/>
+  <path d="M50,24 Q44,8 44,3 Q47,13 50,24" fill="#237023"/>
+  <path d="M50,24 Q56,8 56,3 Q53,13 50,24" fill="#237023"/>
+  <line x1="25" y1="30" x2="25" y2="62" stroke="#8B4513" stroke-width="1.5"/>
+  <rect x="25" y="30" width="11" height="7" fill="#00209F"/>
+  <rect x="25" y="37" width="11" height="7" fill="#D21034"/>
+  <line x1="17" y1="34" x2="20" y2="63" stroke="#8B4513" stroke-width="1.5"/>
+  <rect x="17" y="34" width="9" height="5.5" fill="#D21034"/>
+  <rect x="17" y="39.5" width="9" height="5.5" fill="#00209F"/>
+  <line x1="10" y1="38" x2="14" y2="64" stroke="#8B4513" stroke-width="1.5"/>
+  <rect x="10" y="38" width="8" height="5" fill="#00209F"/>
+  <rect x="10" y="43" width="8" height="5" fill="#D21034"/>
+  <line x1="75" y1="30" x2="75" y2="62" stroke="#8B4513" stroke-width="1.5"/>
+  <rect x="64" y="30" width="11" height="7" fill="#00209F"/>
+  <rect x="64" y="37" width="11" height="7" fill="#D21034"/>
+  <line x1="83" y1="34" x2="80" y2="63" stroke="#8B4513" stroke-width="1.5"/>
+  <rect x="74" y="34" width="9" height="5.5" fill="#D21034"/>
+  <rect x="74" y="39.5" width="9" height="5.5" fill="#00209F"/>
+  <line x1="90" y1="38" x2="86" y2="64" stroke="#8B4513" stroke-width="1.5"/>
+  <rect x="82" y="38" width="8" height="5" fill="#00209F"/>
+  <rect x="82" y="43" width="8" height="5" fill="#D21034"/>
+  <rect x="11" y="63" width="22" height="8" rx="3" fill="#C8960C"/>
+  <rect x="11" y="62" width="22" height="3" rx="2" fill="#E0AC0A"/>
+  <circle cx="16" cy="73" r="5" fill="none" stroke="#8B6914" stroke-width="2"/>
+  <circle cx="28" cy="73" r="5" fill="none" stroke="#8B6914" stroke-width="2"/>
+  <circle cx="16" cy="73" r="2" fill="#8B6914"/>
+  <circle cx="28" cy="73" r="2" fill="#8B6914"/>
+  <rect x="67" y="63" width="22" height="8" rx="3" fill="#C8960C"/>
+  <rect x="67" y="62" width="22" height="3" rx="2" fill="#E0AC0A"/>
+  <circle cx="72" cy="73" r="5" fill="none" stroke="#8B6914" stroke-width="2"/>
+  <circle cx="84" cy="73" r="5" fill="none" stroke="#8B6914" stroke-width="2"/>
+  <circle cx="72" cy="73" r="2" fill="#8B6914"/>
+  <circle cx="84" cy="73" r="2" fill="#8B6914"/>
+  <circle cx="11" cy="62" r="2.5" fill="#333"/>
+  <circle cx="15.5" cy="62" r="2.5" fill="#333"/>
+  <circle cx="13.2" cy="58.5" r="2.5" fill="#333"/>
+  <circle cx="89" cy="62" r="2.5" fill="#333"/>
+  <circle cx="84.5" cy="62" r="2.5" fill="#333"/>
+  <circle cx="86.8" cy="58.5" r="2.5" fill="#333"/>
+  <ellipse cx="50" cy="71" rx="6" ry="3.5" fill="#00209F"/>
+  <rect x="44" y="67.5" width="12" height="7" fill="#D21034"/>
+  <ellipse cx="50" cy="74.5" rx="6" ry="3.5" fill="#00209F"/>
+  <path d="M16,84 Q50,79 84,84 Q50,89 16,84Z" fill="#F5F0DC" stroke="#C8960C" stroke-width="0.8"/>
+  <text x="50" y="86.5" text-anchor="middle" font-size="5.8" font-family="Georgia,serif" fill="#1A1A00" font-weight="bold" letter-spacing="0.2">L'UNION FAIT LA FORCE</text>
+</svg>
+      <div class="rb-gov">
+        <div class="rb-title" data-i18n="rb.title">RÉPUBLIQUE D'HAÏTI</div>
+        <div class="rb-sub" data-i18n="rb.sub">Système National de Gestion Éducative</div>
+      </div>
+    </div>
+    <div class="rb-right">
+      <div class="rb-motto" data-i18n="rb.motto">Liberté · Égalité · Fraternité</div>
+      <button class="theme-btn" id="theme-toggle-2" onclick="toggleTheme()" title="Thème sombre / clair"><span id="theme-icon-2">🌙</span></button>
+      <div class="lang-sw">
+        <button class="lang-btn" onclick="toggleLangDrop(event)">🇭🇹 <span id="lang-label-2">FR</span> ▾</button>
+        <div class="lang-drop" id="lang-drop-2">
+          <div class="lang-opt sel" id="lo-fr-2" onclick="setLang('fr')"><span class="flag">🇫🇷</span>Français</div>
+          <div class="lang-opt" id="lo-cr-2" onclick="setLang('cr')"><span class="flag">🇭🇹</span>Kreyòl ayisyen</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="site-nav">
+    <a class="nav-brand" href="index.html" title="Retour à l'accueil EduHaïti">
+      <span class="nav-pill">EduHaïti</span>
+      <span class="nav-tagline" data-i18n="nav.tagline">Gestion Scolaire</span>
+    </a>
+    <div class="nav-links">
+      <a href="#" data-i18n="nav.retour" onclick="navigate('pg-login');return false">← Plateforme</a>
+    </div>
+  </nav>
+  </div><!-- /.site-header -->
+  <div class="reg-page">
+    <div class="reg-hero"><h1 data-i18n="reg.hero.h1">Inscrire mon école</h1><p data-i18n="reg.hero.p">Rejoignez EduHaïti et numérisez votre établissement</p></div>
+    <div class="reg-wrap">
+      <div id="reg-form-content">
+        <h2 data-i18n="reg.school.h2">Informations de l'établissement</h2><p class="sub" data-i18n="reg.school.sub">Remplissez ce formulaire pour créer votre espace scolaire.</p>
+        <div class="alert alert-danger" id="reg-err"></div>
+        <div class="form-row">
+          <div class="fg"><label data-i18n="reg.lbl.nom_ecole">Nom de l'école *</label><input type="text" id="r-nom" placeholder="Notre Dame de Jacmel"></div>
+          <div class="fg"><label data-i18n="reg.lbl.code">Code établissement *</label><input type="text" id="r-code" placeholder="NDJ" required></div>
+          <div class="fg"><label data-i18n="reg.lbl.dept">Département *</label><select id="r-dept"><option value="" data-i18n="reg.lbl.chwazi">-- Choisir --</option><option>Artibonite</option><option>Centre</option><option>Grand'Anse</option><option>Nippes</option><option>Nord</option><option>Nord-Est</option><option>Nord-Ouest</option><option>Ouest</option><option>Sud</option><option>Sud-Est</option></select></div>
+          <div class="fg"><label data-i18n="reg.lbl.ville">Ville / Commune *</label><input type="text" id="r-ville" placeholder="Jacmel"></div>
+          <div class="fg full"><label data-i18n="reg.lbl.adresse">Adresse complète</label><input type="text" id="r-adresse" placeholder="Rue principale, Jacmel"></div>
+          <div class="fg"><label data-i18n="reg.lbl.tel">Téléphone</label><input type="tel" id="r-tel" placeholder="+509 3700-0000"></div>
+          <div class="fg"><label data-i18n="reg.lbl.email_ecole">E-mail officiel *</label><input type="email" id="r-email" placeholder="direction@gmail.com"></div>
+        </div>
+        <hr style="margin:28px 0;border:none;border-top:1px solid var(--border)">
+        <h2 data-i18n="reg.dir.h2">Compte directeur</h2><p class="sub" data-i18n="reg.dir.sub">Ce compte aura tous les droits sur votre établissement.</p>
+        <div class="form-row">
+          <div class="fg"><label data-i18n="reg.lbl.prenom">Prénom *</label><input type="text" id="r-prenom" placeholder="Jameson"></div>
+          <div class="fg"><label data-i18n="reg.lbl.nom">Nom *</label><input type="text" id="r-nom2" placeholder="Dominique"></div>
+          <div class="fg full"><label data-i18n="reg.lbl.email_dir">E-mail directeur *</label><input type="email" id="r-dir-email" placeholder="directeur@gmail.com"></div>
+          <div class="fg"><label data-i18n="reg.lbl.pwd">Mot de passe *</label><div class="pwd-wrap"><input type="password" id="r-pwd" placeholder="Minimòm 8 karaktè"><button type="button" class="pwd-eye" onclick="togglePwd(this)" title="Afficher/Masquer" aria-label="Voir le mot de passe"><svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+          <div class="fg"><label data-i18n="reg.lbl.confirm">Confirmer *</label><div class="pwd-wrap"><input type="password" id="r-pwd2" placeholder="Repete modpas la"><button type="button" class="pwd-eye" onclick="togglePwd(this)" title="Afficher/Masquer" aria-label="Voir le mot de passe"><svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+        </div>
+        <button class="btn-submit" onclick="submitEcole()" data-i18n="reg.btn">Créer mon établissement →</button>
+      </div>
+      <div class="success-card" id="reg-success">
+        <div class="chk">✅</div><h3 data-i18n="reg.ok.h3">Établissement créé !</h3>
+        <p data-i18n="reg.ok.p">Votre espace scolaire est prêt.</p>
+        <div id="reg-email-status" style="font-size:13px;color:var(--muted);margin:10px 0 16px;min-height:22px"></div>
+        <button class="btn-submit" onclick="navigate('pg-login')" data-i18n="reg.ok.btn">Aller à la connexion →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PAGE APP ═══ -->
+<div id="pg-app" class="page">
+  <div class="sidebar-overlay" onclick="closeSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand">
+      <div class="sb-pill">EduHaïti</div>
+      <div id="sb-school-name" class="sb-school">Chargement…</div>
+    </div>
+    <nav class="sb-nav">
+      <div class="nav-sep" data-i18n="sb.principal">Principal</div>
+      <div class="ni active" id="nav-dashboard" onclick="showSection('dashboard')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span><span data-i18n="sb.dashboard">Tableau de bord</span></div>
+      <div class="ni" id="nav-eleves" onclick="showSection('eleves')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span data-i18n="sb.eleves">Élèves</span></div>
+      <div class="ni" id="nav-classes" onclick="showSection('classes')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span><span data-i18n="sb.classes">Classes</span></div>
+      <div class="nav-sep" data-i18n="sb.pedag">Pédagogie</div>
+      <div class="ni" id="nav-notes" onclick="showSection('notes')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span data-i18n="sb.notes">Notes</span></div>
+      <div class="ni" id="nav-presence" onclick="showSection('presence')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span data-i18n="sb.presence">Présence</span></div>
+      <div class="ni" id="nav-evaluations" onclick="showSection('evaluations')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="12" y2="16"/></svg></span><span data-i18n="sb.evaluations">Évaluations</span></div>
+      <div class="ni" id="nav-bulletins" onclick="showSection('bulletins')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span><span data-i18n="sb.bulletins">Bulletins</span></div>
+      <div class="nav-sep" data-i18n="sb.admin">Administration</div>
+      <div class="ni" id="nav-inscriptions" onclick="showSection('inscriptions')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span><span data-i18n="sb.inscriptions">Inscriptions</span></div>
+      <div class="ni" id="nav-rapports" onclick="showSection('rapports')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><span data-i18n="sb.rapports">Rapports</span></div>
+      <div class="ni" id="nav-horaires" onclick="showSection('horaires')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="14" x2="8" y2="14" stroke-width="3"/><line x1="12" y1="14" x2="12" y2="14" stroke-width="3"/><line x1="16" y1="14" x2="16" y2="14" stroke-width="3"/></svg></span><span data-i18n="sb.horaires">Emploi du temps</span></div>
+      <div class="ni" id="nav-utilisateurs" onclick="showSection('utilisateurs')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span data-i18n="sb.utilisateurs">Utilisateurs</span></div>
+      <div class="nav-sep" id="nav-sep-portail" data-i18n="sb.portail">Portail élève</div>
+      <div class="ni" id="nav-mes-notes" onclick="showSection('mes-notes')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span data-i18n="sb.mesnotes">Mes notes</span></div>
+      <div class="ni" id="nav-reunions" onclick="showSection('reunions')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span data-i18n="sb.reunions">Réunions</span></div>
+      <div class="ni" id="nav-devoirs" onclick="showSection('devoirs')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span data-i18n="sb.devoirs">Devoirs</span></div>
+      <div class="ni" id="nav-soumissions" onclick="showSection('soumissions')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span><span data-i18n="sb.soumissions">Devoirs / Soumissions</span></div>
+      <div class="ni" id="nav-messages" onclick="showSection('messages')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span data-i18n="sb.messages">Messages</span> <span id="msg-badge" style="background:var(--red);color:#fff;border-radius:50%;padding:1px 5px;font-size:9px;margin-left:auto;display:none">0</span></div>
+      <div class="ni" id="nav-notifications" onclick="showSection('notifications')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span><span data-i18n="sb.notifications">Notifications</span> <span id="notif-badge" style="background:var(--red);color:#fff;border-radius:50%;padding:1px 5px;font-size:9px;margin-left:auto;display:none">0</span></div>
+      <div class="ni" id="nav-calendrier" onclick="showSection('calendrier')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span data-i18n="sb.calendrier">Calendrier</span></div>
+      <div class="nav-sep" id="nav-sep-gest"><span data-i18n="sb.gestion">Gestion</span></div>
+      <div class="ni" id="nav-frais" onclick="showSection('frais')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span data-i18n="sb.frais">Frais scolaires</span></div>
+      <div class="ni" id="nav-certificats" onclick="showSection('certificats')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg></span><span data-i18n="sb.certificats">Certificats</span></div>
+      <div class="ni" id="nav-rh" onclick="showSection('rh')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span data-i18n="sb.rh">Personnel / RH</span></div>
+      <div class="ni" id="nav-bibliotheque" onclick="showSection('bibliotheque')"><span class="ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span data-i18n="sb.bibliotheque">Bibliothèque</span></div>
+    </nav>
+    <div class="sb-foot">
+      <button class="theme-btn-sb" onclick="toggleTheme()"><span id="theme-icon-sb">🌙</span> <span id="theme-label-sb">Thème sombre</span></button>
+      <div class="user-chip">
+        <div class="u-av" id="u-av-txt">?</div>
+        <div><div class="u-name" id="u-name-txt">—</div><div class="u-role" id="u-role-txt">—</div></div>
+        <button class="btn-out" onclick="logout()" title="Déconnexion">⏏</button>
+      </div>
+    </div>
+  </aside>
+  <div class="main-wrap">
+    <div class="topbar">
+      <button class="hamburger" id="hamburger-btn" onclick="toggleSidebar()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="tb-title" id="tb-title">Tablo debò</div>
+      <div class="tb-right">
+        <input class="search-inp" id="search-inp" type="text" placeholder="🔍 Chèche…" oninput="doSearch(this.value)">
+      </div>
+    </div>
+    <div class="sb-overlay" id="sb-overlay" onclick="closeSidebar()"></div>
+    <div class="content-area">
+      <div class="banner" id="parent-eleve-banner">Aksè ou limite a gade bilten lekòl yo sèlman.</div>
+      <div class="banner" id="enseignant-banner" style="display:none;background:#EFF6FF;color:#1d4ed8;border-left:4px solid #1d4ed8">Aksè anseyan — ou wè done klas ou a sèlman.</div>
+      <div id="ga-box"></div>
+      <!-- DASHBOARD -->
+      <div class="sec active" id="sec-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="s-ico b" style="color:#00209F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><div class="s-lbl" data-i18n="stat.eleves">Élèves</div><div class="s-val" id="stat-eleves">0</div></div></div>
+          <div class="stat-card"><div class="s-ico g" style="color:#059669"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div><div class="s-lbl" data-i18n="stat.classes">Classes</div><div class="s-val" id="stat-classes">0</div></div></div>
+          <div class="stat-card"><div class="s-ico y" style="color:#B45309"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><div><div class="s-lbl" data-i18n="stat.ens">Enseignants</div><div class="s-val" id="stat-ens">0</div></div></div>
+          <div class="stat-card"><div class="s-ico r" style="color:#DC2626"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="12" y2="16"/></svg></div><div><div class="s-lbl" data-i18n="stat.eval">Évaluations</div><div class="s-val" id="stat-eval">0</div></div></div>
+        </div>
+        <div class="tbl-wrap"><table><thead><tr><th data-i18n="th.classe">Classe</th><th data-i18n="th.niveau">Niveau</th><th data-i18n="th.titulaire">Enseignant titulaire</th><th data-i18n="th.effectif">Effectif</th></tr></thead><tbody id="dash-classes-tbody"></tbody></table></div>
+      <!-- Dashboard analytique directeur v25 -->
+        <div id="analytic-kpis" style="display:none;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:16px"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px">
+          <div id="chart-presence" style="display:none"></div>
+          <div id="chart-notes" style="display:none"></div>
+        </div>
+      </div>
+
+      <!-- ═══ NOTIFICATIONS ═══ -->
+      <div class="sec" id="sec-notifications">
+        <div class="sec-top">
+          <h2 data-i18n="sec.notifications">Notifications</h2>
+          <button class="btn-add" onclick="marquerToutLu()" style="background:var(--muted);font-size:13px">✓ <span data-i18n="btn.tout_lu">Tout marquer comme lu</span></button>
+        </div>
+        <div id="notifications-list"></div>
+      </div>
+
+      <!-- ═══ CALENDRIER SCOLAIRE ═══ -->
+      <div class="sec" id="sec-calendrier">
+        <div class="sec-top">
+          <h2 data-i18n="sec.calendrier">Calendrier scolaire</h2>
+          <button class="btn-add" id="btn-add-evenement" onclick="openModal('mo-evenement')">+ <span data-i18n="btn.add_event">Ajouter</span></button>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
+          <button onclick="navCalendrier(-1)" style="background:none;border:1px solid var(--border);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:16px;color:var(--text)">&#8249;</button>
+          <strong id="cal-title" style="font-size:16px;min-width:160px;text-align:center;color:var(--text)"></strong>
+          <button onclick="navCalendrier(1)" style="background:none;border:1px solid var(--border);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:16px;color:var(--text)">&#8250;</button>
+          <button onclick="goToday()" style="background:var(--blue);color:#fff;border:none;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:13px" data-i18n="btn.today">Aujourd'hui</button>
+        </div>
+        <div id="cal-grid" style="overflow-x:auto"></div>
+        <div id="cal-events-list" style="margin-top:18px"></div>
+      </div>
+
+      <!-- ═══ FRAIS SCOLAIRES ═══ -->
+      <div class="sec" id="sec-frais">
+        <div class="sec-top">
+          <h2 data-i18n="sec.frais">Frais scolaires</h2>
+          <button class="btn-add" id="btn-add-paiement" onclick="openModal('mo-paiement')">+ <span data-i18n="btn.add_paiement">Enregistrer paiement</span></button>
+        </div>
+        <div class="filter-row" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+          <input class="search-inp" id="frais-search" type="text" placeholder="Rechercher un élève..." oninput="loadFrais()" style="min-width:180px">
+          <select class="search-inp filter-sel" id="frais-type-sel" onchange="loadFrais()" style="min-width:160px"><option value="" data-i18n="frais.all_types">-- Tous les types --</option></select>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px" id="frais-stats"></div>
+        <div class="tbl-wrap"><table><thead><tr>
+          <th data-i18n="th.nom_complet">Nom complet</th><th data-i18n="th.classe">Classe</th>
+          <th data-i18n="frais.type">Type</th><th data-i18n="frais.montant">Montant</th>
+          <th data-i18n="frais.date">Date</th><th data-i18n="frais.mode">Mode</th>
+          <th data-i18n="frais.recu">Reçu</th><th data-i18n="th.actions">Actions</th>
+        </tr></thead><tbody id="frais-tbody"></tbody></table></div>
+      </div>
+
+      <!-- ═══ CERTIFICATS ═══ -->
+      <div class="sec" id="sec-certificats">
+        <div class="sec-top"><h2 data-i18n="sec.certificats">Attestations et Certificats</h2></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-bottom:20px">
+          <div class="card" style="cursor:pointer;border:2px solid var(--blue)" onclick="genCertificat('inscription')">
+            <div class="card-icon">📄</div>
+            <h3 data-i18n="cert.inscription">Attestation d'inscription</h3>
+            <p data-i18n="cert.inscription.desc" style="font-size:13px;color:var(--muted)">Certifie un élève inscrit régulièrement.</p>
+          </div>
+          <div class="card" style="cursor:pointer;border:2px solid var(--red)" onclick="genCertificat('scolarite')">
+            <div class="card-icon">🎓</div>
+            <h3 data-i18n="cert.scolarite">Certificat de scolarité</h3>
+            <p data-i18n="cert.scolarite.desc" style="font-size:13px;color:var(--muted)">Document officiel attestant la présence.</p>
+          </div>
+          <div class="card" style="cursor:pointer;border:2px solid #059669" onclick="genCertificat('reussite')">
+            <div class="card-icon">🏆</div>
+            <h3 data-i18n="cert.reussite">Certificat de réussite</h3>
+            <p data-i18n="cert.reussite.desc" style="font-size:13px;color:var(--muted)">Atteste la réussite de l'année scolaire.</p>
+          </div>
+        </div>
+        <div class="filter-row" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+          <select class="search-inp filter-sel" id="cert-eleve-sel" style="min-width:200px"></select>
+          <input id="cert-motif" class="search-inp" placeholder="Motif / Usage (optionnel)" style="min-width:180px">
+        </div>
+        <div id="cert-preview" style="margin-top:12px"></div>
+      </div>
+
+      <!-- ═══ RH / PERSONNEL ═══ -->
+      <div class="sec" id="sec-rh">
+        <div class="sec-top">
+          <h2 data-i18n="sec.rh">Gestion du personnel</h2>
+          <button class="btn-add" id="btn-add-contrat" onclick="openModal('mo-contrat')">+ <span data-i18n="btn.add_contrat">Nouveau contrat</span></button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:16px" id="rh-stats"></div>
+        <div class="tbl-wrap"><table><thead><tr>
+          <th data-i18n="rh.enseignant">Enseignant</th><th data-i18n="rh.matiere">Matière</th>
+          <th data-i18n="rh.type_contrat">Type</th><th data-i18n="rh.heures">H/sem.</th>
+          <th data-i18n="rh.salaire">Salaire (HTG)</th><th data-i18n="rh.date_debut">Début</th>
+          <th data-i18n="rh.date_fin">Fin</th><th data-i18n="th.statut">Statut</th><th data-i18n="th.actions">Actions</th>
+        </tr></thead><tbody id="rh-tbody"></tbody></table></div>
+      </div>
+
+      <!-- ═══ BIBLIOTHEQUE ═══ -->
+      <div class="sec" id="sec-bibliotheque">
+        <div class="sec-top">
+          <h2 data-i18n="sec.bibliotheque">Bibliothèque pédagogique</h2>
+          <button class="btn-add" id="btn-add-ressource" onclick="openModal('mo-ressource')">+ <span data-i18n="btn.add_ressource">Ajouter ressource</span></button>
+        </div>
+        <div class="filter-row" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+          <select class="search-inp filter-sel" id="bib-classe-sel" onchange="loadBibliotheque()" style="min-width:140px"><option value="">-- Toutes les classes --</option></select>
+          <select class="search-inp filter-sel" id="bib-type-sel" onchange="loadBibliotheque()" style="min-width:120px">
+            <option value="">-- Tous les types --</option>
+            <option>PDF</option><option>Document</option><option>Vidéo</option><option>Présentation</option><option>Lien</option>
+          </select>
+          <input class="search-inp" id="bib-search" type="text" placeholder="Rechercher..." oninput="loadBibliotheque()" style="min-width:160px">
+        </div>
+        <div id="bib-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px"></div>
+      </div>
+
+      <!-- ÉLÈVES -->
+      <div class="sec" id="sec-eleves">
+        <div class="sec-top"><h2 data-i18n="sec.eleves">Gestion des élèves</h2><button class="btn-add" id="btn-add-eleve" onclick="openAddEleve()">+ <span data-i18n="btn.add">Ajoute</span></button></div>
+        <div class="tbl-wrap"><table><thead><tr><th data-i18n="th.nom_complet">Nom complet</th><th data-i18n="th.matricule">Matricule</th><th data-i18n="th.classe">Classe</th><th data-i18n="th.dob">Date naiss.</th><th data-i18n="th.statut">Statut</th><th data-i18n="th.actions">Actions</th></tr></thead><tbody id="eleves-tbody"></tbody></table></div>
+      </div>
+      <!-- CLASSES -->
+      <div class="sec" id="sec-classes">
+        <div class="sec-top"><h2 data-i18n="sec.classes">Classes</h2><button class="btn-add" id="btn-add-classe" onclick="openAddClasse()">+ <span data-i18n="btn.add">Ajoute</span></button></div>
+        <div class="tbl-wrap"><table><thead><tr><th data-i18n="th.nom">Nom</th><th data-i18n="th.niveau">Niveau</th><th data-i18n="th.titulaire">Enseignant titulaire</th><th data-i18n="th.capacite">Capacité</th><th data-i18n="th.actions">Actions</th></tr></thead><tbody id="classes-tbody"></tbody></table></div>
+      </div>
+      <!-- NOTES -->
+      <div class="sec" id="sec-notes">
+        <div class="sec-top"><h2 data-i18n="sec.notes">Saisie des notes</h2></div>
+        <div class="filter-row"><select class="search-inp filter-sel" id="notes-eval-sel" onchange="loadNotes()"><option value="">-- Chwazi yon evalyasyon --</option></select></div>
+        <div class="tbl-wrap"><table><thead><tr><th>Elèv</th><th>Klas</th><th>Nòt /20</th><th>Aksyon</th></tr></thead><tbody id="notes-tbody"></tbody></table></div>
+      </div>
+      <!-- ÉVALUATIONS -->
+      <div class="sec" id="sec-evaluations">
+        <div class="sec-top"><h2 data-i18n="sec.eval">Évaluations</h2><button class="btn-add" id="btn-add-eval" onclick="openAddEval()">+ <span data-i18n="btn.add">Ajoute</span></button></div>
+        <div class="tbl-wrap"><table><thead><tr><th>Tit</th><th>Matyè</th><th>Klas</th><th>Dat</th><th>Koef.</th><th>Aksyon</th></tr></thead><tbody id="eval-tbody"></tbody></table></div>
+      </div>
+      <!-- BULLETINS -->
+      <div class="sec" id="sec-bulletins">
+        <div class="sec-top"><h2 data-i18n="sec.bulletins">Bulletins scolaires</h2></div>
+        <div class="bul-filter-row">
+          <select class="search-inp filter-sel" id="bul-eleve-sel"><option value="">-- Chwazi yon elèv --</option></select>
+          <select class="search-inp filter-sel" id="bul-periode-sel" onchange="loadBulletin()"><option value="T1">Trimestre 1</option><option value="T2">Trimestre 2</option><option value="T3">Trimestre 3</option></select>
+          <button class="btn-add" onclick="loadBulletin()">Jenere</button>
+        </div>
+        <div id="bulletin-output"></div>
+      </div>
+      <!-- INSCRIPTIONS -->
+      <div class="sec" id="sec-inscriptions">
+        <div class="sec-top"><h2 data-i18n="sec.inscriptions">Inscriptions</h2><button class="btn-add" id="btn-add-insc" onclick="openAddInsc()">+ <span data-i18n="btn.new_insc">Nouvo enskripsyon</span></button></div>
+        <div class="tbl-wrap"><table><thead><tr><th>Elèv</th><th>Klas</th><th>Ane</th><th>Dat</th><th>Estati</th><th>Aksyon</th></tr></thead><tbody id="insc-tbody"></tbody></table></div>
+      </div>
+      <!-- RAPPORTS -->
+      <div class="sec" id="sec-rapports">
+        <div class="sec-top"><h2 data-i18n="sec.rapports">Rapports &amp; Statistiques</h2></div>
+        <div class="stats-grid" id="rapports-stats"></div>
+        <div class="tbl-wrap" style="margin-top:20px"><table><thead><tr><th>Klas</th><th>Kantite elèv</th><th>Mwayèn jeneral</th><th>To reyisit</th><th>Meye elèv</th></tr></thead><tbody id="rapports-tbody"></tbody></table></div>
+      </div>
+      <!-- UTILISATEURS -->
+      <div class="sec" id="sec-utilisateurs">
+        <div class="sec-top"><h2 data-i18n="sec.users">Gestion des utilisateurs</h2><button class="btn-add" id="btn-add-user" onclick="openAddUser()">+ <span data-i18n="btn.add">Ajoute</span></button></div>
+        <div class="tbl-wrap"><table><thead><tr><th>Non</th><th>Imèl</th><th>Wòl</th><th>Lekòl</th><th>Estati</th><th>Aksyon</th></tr></thead><tbody id="users-tbody"></tbody></table></div>
+      </div>
+
+      <!-- ═══ MES NOTES (portail élève/parent) ═══ -->
+      <div class="sec" id="sec-mes-notes">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap">
+          <h2 style="font-size:22px;font-weight:800" data-i18n="sec.mesnotes">Mes notes</h2>
+          <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+            <select id="notes-trimestre" onchange="loadMesNotes()" style="padding:8px 12px;border:1.5px solid var(--border);border-radius:var(--rs);font-size:13px">
+              <option value="T1">Trimès 1</option>
+              <option value="T2">Trimès 2</option>
+              <option value="T3">Trimès 3</option>
+            </select>
+            <button class="btn-add" onclick="telechargerBulletin()" style="background:var(--red)">⬇ Bulletin PDF</button>
+          </div>
+        </div>
+        <div id="mes-notes-content">
+          <!-- généré par loadMesNotes() -->
+        </div>
+      </div>
+
+      <!-- ═══ RÉUNIONS PARENTALES ═══ -->
+      <div class="sec" id="sec-reunions">
+        <div class="sec-top">
+          <h2 data-i18n="sec.reunions">Réunions parents-professeurs</h2>
+          <button class="btn-add" id="btn-add-reunion" onclick="openReunionModal()">+ <span data-i18n="btn.planifier">Planifier</span></button>
+        </div>
+        <div id="reunions-content">
+          <!-- généré par loadReunions() -->
+        </div>
+      </div>
+
+      <!-- ═══ DEVOIRS ═══ -->
+      <div class="sec" id="sec-devoirs">
+        <div class="sec-top">
+          <h2 data-i18n="sec.devoirs">Devoirs à faire</h2>
+          <button class="btn-add" id="btn-add-devoir" onclick="openDevoirModal()">+ <span data-i18n="btn.add">Ajoute</span></button>
+        </div>
+        <div id="devoirs-filter" style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+          <select id="dv-filter-classe" onchange="loadDevoirs()" style="padding:8px 12px;border:1.5px solid var(--border);border-radius:var(--rs);font-size:13px">
+            <option value="">Tout klas yo</option>
+          </select>
+        </div>
+        <div id="devoirs-content">
+          <!-- généré par loadDevoirs() -->
+        </div>
+      </div>
+
+      <!-- ═══ MESSAGERIE INTERNE ═══ -->
+      <div class="sec" id="sec-messages">
+        <div class="sec-top">
+          <h2 data-i18n="sec.messages">Messagerie interne</h2>
+          <button class="btn-add" onclick="openMsgModal()">+ <span data-i18n="btn.new_msg">Nouvo mesaj</span></button>
+        </div>
+        <div class="msg-grid">
+          <!-- Liste messages -->
+          <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r);overflow:hidden">
+            <div style="padding:12px 16px;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;border-bottom:1px solid var(--border)">Mesaj resevwa</div>
+            <div id="msg-list" style="overflow-y:auto;max-height:500px"></div>
+          </div>
+          <!-- Détail message -->
+          <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:24px" id="msg-detail">
+            <div style="text-align:center;padding:40px 20px;color:var(--muted)">
+              <div style="font-size:40px;margin-bottom:10px">✉️</div>
+              <p style="font-size:14px">Chwazi yon mesaj pou li li</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ═══ PRÉSENCE ═══ -->
+      <div class="sec" id="sec-presence">
+        <div class="sec-top">
+          <h2 data-i18n="sec.presence">Liste de présence</h2>
+          <button class="btn-add" id="btn-save-presence" onclick="savePresence()" style="background:var(--green,#059669)">✔ <span data-i18n="btn.enregistrer">Enregistrer</span></button>
+        </div>
+        <!-- Onglets Élèves / Enseignants -->
+        <div style="display:flex;gap:0;margin-bottom:16px;border-bottom:2px solid var(--border)">
+          <button id="pres-tab-eleves" onclick="switchPresTab('eleves')"
+            style="padding:9px 22px;font-size:13px;font-weight:700;background:none;border:none;border-bottom:3px solid var(--blue);color:var(--blue);cursor:pointer;margin-bottom:-2px">
+            <span data-i18n="pres.tab.eleves">👨‍🎓 Élèves</span>
+          </button>
+          <button id="pres-tab-ens" onclick="switchPresTab('ens')"
+            style="padding:9px 22px;font-size:13px;font-weight:600;background:none;border:none;border-bottom:3px solid transparent;color:var(--muted);cursor:pointer;margin-bottom:-2px">
+            <span data-i18n="pres.tab.ens">👨‍🏫 Enseignants</span>
+          </button>
+        </div>
+        <!-- Panneau Élèves -->
+        <div id="pres-panel-eleves">
+          <div class="filter-row" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+            <select class="search-inp filter-sel" id="pres-classe-sel" onchange="loadPresence()" style="min-width:160px">
+              <option value="" data-i18n-val="pres.choose_class">-- Choisir une classe --</option>
+            </select>
+            <input type="date" id="pres-date" class="search-inp" style="min-width:150px" onchange="loadPresence()">
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr>
+                <th data-i18n="th.nom_complet">Nom complet</th>
+                <th data-i18n="th.matricule">Matricule</th>
+                <th style="text-align:center;color:#059669">✔ <span data-i18n="presence.present">Présent</span></th>
+                <th style="text-align:center;color:#D21034">✗ <span data-i18n="presence.absent">Absent</span></th>
+                <th style="text-align:center;color:#B45309">⏰ <span data-i18n="presence.retard">Retard</span></th>
+                <th data-i18n="presence.observation">Observation</th>
+              </tr></thead>
+              <tbody id="presence-tbody"></tbody>
+            </table>
+          </div>
+          <div id="presence-summary" style="margin-top:12px;font-size:13px;color:var(--muted)"></div>
+        </div>
+        <!-- Panneau Enseignants -->
+        <div id="pres-panel-ens" style="display:none">
+          <div class="filter-row" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+            <input type="date" id="pres-ens-date" class="search-inp" style="min-width:150px" onchange="loadPresenceEns()">
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr>
+                <th>Nom complet</th>
+                <th>Matière(s)</th>
+                <th style="text-align:center;color:#059669">✔ <span data-i18n="presence.present">Présent</span></th>
+                <th style="text-align:center;color:#D21034">✗ <span data-i18n="presence.absent">Absent</span></th>
+                <th style="text-align:center;color:#B45309">⏰ <span data-i18n="presence.retard">Retard</span></th>
+                <th data-i18n="presence.observation">Observation</th>
+              </tr></thead>
+              <tbody id="presence-ens-tbody"></tbody>
+            </table>
+          </div>
+          <div id="presence-ens-summary" style="margin-top:12px;font-size:13px;color:var(--muted)"></div>
+        </div>
+      </div>
+
+      <!-- ═══ EMPLOI DU TEMPS ═══ -->
+      <div class="sec" id="sec-horaires">
+        <div class="sec-top">
+          <h2 data-i18n="sec.horaires">Emploi du temps</h2>
+          <button class="btn-add" id="btn-add-horaire" onclick="openAddHoraire()">+ <span data-i18n="btn.add">Ajoute</span></button>
+        </div>
+        <div class="filter-row" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+          <select class="search-inp filter-sel" id="hor-classe-sel" onchange="loadHoraires()" style="min-width:160px">
+            <option value="">-- <span data-i18n="horaire.chwazi_klas">Toutes les classes</span> --</option>
+          </select>
+        </div>
+        <div id="horaires-grid" style="overflow-x:auto"></div>
+      </div>
+
+      <!-- ═══ SOUMISSION DEVOIRS (élève) ═══ -->
+      <div class="sec" id="sec-soumissions">
+        <div class="sec-top">
+          <h2 data-i18n="sec.soumissions">Devoirs / Soumissions</h2>
+        </div>
+        <div id="soumissions-content"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- MODALS -->
+<div class="mo" id="mo-eleve"><div class="mo-box"><button class="mo-close" onclick="closeModal('mo-eleve')">✕</button>
+  <div class="mo-title" id="mo-eleve-title">Ajoute yon elèv</div><input type="hidden" id="eleve-id-edit">
+  <div class="form-row">
+    <div class="fg"><label data-i18n="reg.lbl.prenom">Prénom *</label><input id="e-prenom" placeholder="Jameson"></div>
+    <div class="fg"><label data-i18n="reg.lbl.nom">Nom *</label><input id="e-nom" placeholder="Dominique"></div>
+    <div class="fg"><label>Dat nesans</label><input type="date" id="e-dob"></div>
+    <div class="fg"><label>Sèks</label><select id="e-sexe"><option value="M">Gason</option><option value="F">Fi</option></select></div>
+    <div class="fg full"><label>Klas</label><select id="e-classe"></select></div>
+    <div class="fg full"><label>Adrès</label><input id="e-adresse" placeholder="Ri, vil"></div>
+    <div class="fg"><label>Kontak paran</label><input id="e-parent-tel" placeholder="+509 …"></div>
+    <div class="fg"><label>Estati</label><select id="e-statut"><option value="actif">Aktif</option><option value="inactif">Inaktif</option></select></div>
+  </div>
+  <div class="mo-foot"><button class="btn-cancel" onclick="closeModal('mo-eleve')">Anile</button><button class="btn-save" onclick="saveEleve()">Anrejistre</button></div>
+</div></div>
+<div class="mo" id="mo-classe"><div class="mo-box"><button class="mo-close" onclick="closeModal('mo-classe')">✕</button>
+  <div class="mo-title" id="mo-classe-title">Ajoute yon klas</div><input type="hidden" id="classe-id-edit">
+  <div class="form-row">
+    <div class="fg"><label data-i18n="reg.lbl.nom">Nom *</label><input id="c-nom" placeholder="6yèm Ane A"></div>
+    <div class="fg"><label>Niveau</label><select id="c-niveau">
+      <option>Fondamantal – 1ye Sik</option>
+      <option>Fondamantal – 2yèm Sik</option>
+      <option>Fondamantal – 3yèm Sik</option>
+      <option>Segondè – Nouvo Segondè</option>
+    </select></div>
+    <div class="fg full"><label>Anseyan titilè</label><select id="c-ens"></select></div>
+    <div class="fg"><label>Kapasite</label><input type="number" id="c-cap" value="30"></div>
+    <div class="fg"><label>Ane lekòl</label><input id="c-annee" value="2025-2026" placeholder="2025-2026"></div>
+  </div>
+  <div class="mo-foot"><button class="btn-cancel" onclick="closeModal('mo-classe')">Anile</button><button class="btn-save" onclick="saveClasse()">Anrejistre</button></div>
+</div></div>
+<div class="mo" id="mo-eval"><div class="mo-box"><button class="mo-close" onclick="closeModal('mo-eval')">✕</button>
+  <div class="mo-title" id="mo-eval-title">Ajoute yon evalyasyon</div><input type="hidden" id="eval-id-edit">
+  <div class="form-row">
+    <div class="fg full"><label>Tit *</label><input id="ev-nom" placeholder="Devwa Matematik N°1"></div>
+    <div class="fg"><label>Matyè</label><select id="ev-matiere"></select></div>
+    <div class="fg"><label>Klas</label><select id="ev-classe" onchange="popMat('ev-matiere',null,this.value)"></select></div>
+    <div class="fg"><label>Dat</label><input type="date" id="ev-date"></div>
+    <div class="fg"><label>Koefisyan</label><input type="number" id="ev-coef" value="1" min="1" max="5"></div>
+    <div class="fg"><label>Tip</label><select id="ev-type"><option>Devwa</option><option>Egzamen</option><option>Enterogasyon</option><option>Pwojè</option></select></div>
+  </div>
+  <div class="mo-foot"><button class="btn-cancel" onclick="closeModal('mo-eval')">Anile</button><button class="btn-save" onclick="saveEval()">Anrejistre</button></div>
+</div></div>
+<div class="mo" id="mo-note"><div class="mo-box"><button class="mo-close" onclick="closeModal('mo-note')">✕</button>
+  <div class="mo-title">Antre yon nòt</div><input type="hidden" id="note-eleve-id">
+  <div class="form-row">
+    <div class="fg full"><label>Elèv</label><input id="note-eleve-nom" readonly style="background:#f3f4f6"></div>
+    <div class="fg full"><label>Nòt /20 *</label><input type="number" id="note-val" placeholder="0–20" min="0" max="20" step="0.5"></div>
+    <div class="fg full"><label>Kòmantè</label><input id="note-comment" placeholder="Opsyonèl"></div>
+  </div>
+  <div class="mo-foot"><button class="btn-cancel" onclick="closeModal('mo-note')">Anile</button><button class="btn-save" onclick="saveNote()">Anrejistre</button></div>
+</div></div>
+<div class="mo" id="mo-insc"><div class="mo-box"><button class="mo-close" onclick="closeModal('mo-insc')">✕</button>
+  <div class="mo-title">Nouvo enskripsyon</div>
+  <div class="form-row">
+    <div class="fg full"><label>Elèv</label><select id="insc-eleve"></select></div>
+    <div class="fg full"><label>Klas</label><select id="insc-classe"></select></div>
+    <div class="fg"><label>Ane lekòl</label><input id="insc-annee" value="2025-2026"></div>
+    <div class="fg"><label>Estati</label><select id="insc-statut"><option value="confirmee">Konfime</option><option value="en_attente">Ap tann</option></select></div>
+  </div>
+  <div class="mo-foot"><button class="btn-cancel" onclick="closeModal('mo-insc')">Anile</button><button class="btn-save" onclick="saveInsc()">Anrejistre</button></div>
+</div></div>
+<div class="mo" id="mo-user"><div class="mo-box"><button class="mo-close" onclick="closeModal('mo-user')">✕</button>
+  <div class="mo-title" id="mo-user-title">Ajoute yon itilizatè</div><input type="hidden" id="user-id-edit">
+  <div class="form-row">
+    <div class="fg"><label data-i18n="reg.lbl.prenom">Prénom *</label><input id="usr-prenom" placeholder="Marie"></div>
+    <div class="fg"><label data-i18n="reg.lbl.nom">Nom *</label><input id="usr-nom" placeholder="Dominique"></div>
+    <div class="fg full"><label>Imèl *</label><input type="email" id="usr-email" placeholder="marie@lekol.ht"></div>
+    <div class="fg"><label>Wòl</label><select id="usr-role"><option value="directeur">Direktè</option><option value="secretaire">Sekretè</option><option value="enseignant">Anseyan</option><option value="parent">Paran</option><option value="eleve">Elèv</option></select></div>
+    <div class="fg"><label data-i18n="reg.lbl.pwd">Mot de passe *</label>
+      <div style="display:flex;gap:6px;align-items:center">
+        <input type="text" id="usr-pwd" placeholder="Minimòm 8 karaktè" style="flex:1;padding:11px 14px;border:1.5px solid var(--border);border-radius:var(--rs);font-size:14px;background:var(--bg)">
+        <button type="button" onclick="genererMDP()" style="background:var(--blue);color:#fff;border:none;border-radius:var(--rs);padding:10px 12px;cursor:pointer;font-size:12px;white-space:nowrap">Jenere</button>
+      </div>
+    </div>
+    <div class="fg full"><label>Lekòl</label><select id="usr-ecole"></select></div>
+  </div>
+  <div class="mo-foot"><button class="btn-cancel" onclick="closeModal('mo-user')">Anile</button><button class="btn-save" onclick="saveUser()">Anrejistre</button></div>
+</div></div>
+
+<!-- ═══ MODAL : MOT DE PASSE OUBLIÉ ═══ -->
+<div class="mo" id="mo-forgot"><div class="mo-box" style="max-width:420px">
+  <button class="mo-close" onclick="closeModal('mo-forgot')">✕</button>
+  <div class="mo-title">Ou bliye modpas ou ?</div>
+  <div id="forgot-step1">
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Antre adrès imèl ou. Ou pral resevwa yon lyen pou reyinisyalize modpas ou.</p>
+    <div class="alert alert-danger" id="forgot-err"></div>
+    <div class="alert alert-success" id="forgot-ok"></div>
+    <div class="fg"><label>Adrès imèl</label><input type="email" id="forgot-email" placeholder="egzanp: dominique@gmail.com"></div>
+    <div class="mo-foot">
+      <button class="btn-cancel" onclick="closeModal('mo-forgot')">Anile</button>
+      <button class="btn-save" onclick="sendForgotPwd()">Voye lyen an →</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- ═══ MODAL : RÉINITIALISATION MOT DE PASSE ═══ -->
+<div class="mo" id="mo-reset"><div class="mo-box" style="max-width:420px">
+  <button class="mo-close" onclick="closeModal('mo-reset')">✕</button>
+  <div class="mo-title">Nouvo modpas</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Chwazi yon nouvo modpas ki an sekirite pou kont ou.</p>
+  <div class="alert alert-danger" id="reset-err"></div>
+  <div class="alert alert-success" id="reset-ok"></div>
+  <div class="fg"><label>Nouvo modpas</label><div class="pwd-wrap"><input type="password" id="reset-pwd1" placeholder="Minimòm 8 karaktè"><button type="button" class="pwd-eye" onclick="togglePwd(this)" title="Afficher/Masquer" aria-label="Voir le mot de passe"><svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+  <div class="fg"><label>Konfime modpas la</label><div class="pwd-wrap"><input type="password" id="reset-pwd2" placeholder="Repete"><button type="button" class="pwd-eye" onclick="togglePwd(this)" title="Afficher/Masquer" aria-label="Voir le mot de passe"><svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+  <div class="mo-foot">
+    <button class="btn-cancel" onclick="closeModal('mo-reset')">Anile</button>
+    <button class="btn-save" onclick="doResetPwd()">Reyinisyalize →</button>
+  </div>
+</div></div>
+
+<!-- ═══ MODAL : NOUVEAU MESSAGE ═══ -->
+<div class="mo" id="mo-msg"><div class="mo-box" style="max-width:520px">
+  <button class="mo-close" onclick="closeModal('mo-msg')">✕</button>
+  <div class="mo-title">Nouvo mesaj</div>
+  <div class="fg"><label>Destinatè</label><select id="msg-dest" style="width:100%;padding:10px;border:1.5px solid var(--border);border-radius:var(--rs);font-size:13px"></select></div>
+  <div class="fg"><label>Sijè</label><input type="text" id="msg-sujet" placeholder="Sijè mesaj la..."></div>
+  <div class="fg"><label>Mesaj</label><textarea id="msg-corps" rows="5" style="width:100%;padding:10px;border:1.5px solid var(--border);border-radius:var(--rs);font-size:13px;resize:vertical" placeholder="Mesaj ou..."></textarea></div>
+  <div class="mo-foot">
+    <button class="btn-cancel" onclick="closeModal('mo-msg')">Anile</button>
+    <button class="btn-save" onclick="envoyerMessage()">Voye ✉️</button>
+  </div>
+</div></div>
+
+<!-- ═══ MODAL : PREMIÈRE CONNEXION (mot de passe forcé) ═══ -->
+<div class="mo" id="mo-first-login"><div class="mo-box" style="max-width:440px">
+  <div class="mo-title">🔐 Byenvini sou EduHaïti !</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:8px">Se <strong>premye koneksyon</strong> ou. Ou dwe chanje modpas pwovizoua ou anvan ou antre nan espas ou.</p>
+  <div class="alert alert-danger" id="fl-err"></div>
+  <div class="fg"><label>Nouvo modpas *</label><div class="pwd-wrap"><input type="password" id="fl-pwd1" placeholder="Minimòm 8 karaktè"><button type="button" class="pwd-eye" onclick="togglePwd(this)" title="Afficher/Masquer" aria-label="Voir le mot de passe"><svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+  <div class="fg"><label>Konfime modpas la *</label><div class="pwd-wrap"><input type="password" id="fl-pwd2" placeholder="Repete modpas la"><button type="button" class="pwd-eye" onclick="togglePwd(this)" title="Afficher/Masquer" aria-label="Voir le mot de passe"><svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+  <div class="mo-foot" style="justify-content:center">
+    <button class="btn-save" style="width:100%;padding:13px" onclick="saveFirstLoginPwd()">Valide epi antre nan pòtal la →</button>
+  </div>
+</div></div>
+
+<!-- ═══ MODAL : IDENTIFIANTS CRÉÉS ═══ -->
+<div class="mo" id="mo-credentials"><div class="mo-box" style="max-width:500px">
+  <button class="mo-close" onclick="closeModal('mo-credentials')">✕</button>
+  <div class="mo-title">✅ Kont kreye avèk siksè</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Bay itilizatè a idantifyan sa yo. Li dwe chanje modpas li nan premye koneksyon an.</p>
+  <div style="background:var(--bg);border:1.5px dashed #93C5FD;border-radius:10px;padding:18px;margin-bottom:16px">
+    <div id="cred-details" style="font-size:13px;line-height:1.9"></div>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn-add" style="flex:1;min-width:160px" onclick="imprimerFiche()">🖨 Enprime fich la</button>
+    <button class="btn-add" style="flex:1;min-width:160px" onclick="envoyerEmailBienvenue()">📧 Voye pa imèl</button>
+  </div>
+  <div class="mo-foot" style="margin-top:14px"><button class="btn-cancel" onclick="closeModal('mo-credentials')">Fèmen</button></div>
+</div></div>
+
+<!-- ═══ MODAL : NOUVEAU DEVOIR ═══ -->
+<div class="mo" id="mo-devoir"><div class="mo-box">
+  <button class="mo-close" onclick="closeModal('mo-devoir')">✕</button>
+  <div class="mo-title" id="mo-devoir-title">Ajoute yon devwa</div>
+  <input type="hidden" id="devoir-id-edit">
+  <div class="form-row">
+    <div class="fg full"><label>Tit *</label><input id="dv-titre" placeholder="Egzèsis matematik..."></div>
+    <div class="fg full"><label>Deskripsyon</label><textarea id="dv-desc" rows="3" style="width:100%;padding:10px;border:1.5px solid var(--border);border-radius:var(--rs);font-size:13px;resize:vertical"></textarea></div>
+    <div class="fg"><label>Matyè</label><select id="dv-matiere"></select></div>
+    <div class="fg"><label>Klas</label><select id="dv-classe"></select></div>
+    <div class="fg full"><label>Dat remèt *</label><input type="date" id="dv-date"></div>
+  </div>
+  <div class="mo-foot"><button class="btn-cancel" onclick="closeModal('mo-devoir')">Anile</button><button class="btn-save" onclick="saveDevoir()">Anrejistre</button></div>
+</div></div>
+
+<!-- ═══ MODAL : NOUVELLE RÉUNION ═══ -->
+<div class="mo" id="mo-reunion"><div class="mo-box">
+  <button class="mo-close" onclick="closeModal('mo-reunion')">✕</button>
+  <div class="mo-title">📅 Planifye yon reyinyon</div>
+  <div class="form-row">
+    <div class="fg full"><label>Tit *</label><input id="ru-titre" placeholder="Reyinyon paran-pwofesè T1"></div>
+    <div class="fg full"><label>Deskripsyon</label><textarea id="ru-desc" rows="2" style="width:100%;padding:10px;border:1.5px solid var(--border);border-radius:var(--rs);font-size:13px;resize:vertical"></textarea></div>
+    <div class="fg"><label>Dat ak lè *</label><input type="datetime-local" id="ru-date"></div>
+    <div class="fg"><label>Kote</label><input id="ru-lieu" placeholder="Sal prensipal..."></div>
+    <div class="fg full"><label>Klas konsène (opsyonèl)</label><select id="ru-classe"><option value="">Tout klas yo</option></select></div>
+  </div>
+  <div class="mo-foot"><button class="btn-cancel" onclick="closeModal('mo-reunion')">Anile</button><button class="btn-save" onclick="saveReunion()">Planifye</button></div>
+</div></div>
+
+
+<!-- ═══ MODAL : AJOUTER HORAIRE ═══ -->
+<div class="mo" id="mo-horaire"><div class="mo-box">
+  <button class="mo-close" onclick="closeModal('mo-horaire')">✕</button>
+  <div class="mo-title" id="mo-horaire-title">Ajoute yon orè</div>
+  <input type="hidden" id="horaire-id-edit">
+  <div class="form-row">
+    <div class="fg"><label>Klas *</label><select id="hor-classe"></select></div>
+    <div class="fg"><label>Jou *</label>
+      <select id="hor-jour">
+        <option value="Lundi">Lendi</option>
+        <option value="Mardi">Madi</option>
+        <option value="Mercredi">Mèkredi</option>
+        <option value="Jeudi">Jedi</option>
+        <option value="Vendredi">Vandredi</option>
+        <option value="Samedi">Samdi</option>
+      </select>
+    </div>
+    <div class="fg"><label>Lè kòmanse *</label><input type="time" id="hor-debut" value="07:00"></div>
+    <div class="fg"><label>Lè fini *</label><input type="time" id="hor-fin" value="08:00"></div>
+    <div class="fg full"><label>Matyè *</label><select id="hor-matiere"></select></div>
+    <div class="fg full"><label>Anseyan</label><select id="hor-enseignant"><option value="" data-i18n="reg.lbl.chwazi">-- Choisir --</option></select></div>
+    <div class="fg full"><label>Sal</label><input id="hor-salle" placeholder="Sal 101, Lab..."></div>
+  </div>
+  <div class="mo-foot"><button class="btn-cancel" onclick="closeModal('mo-horaire')">Anile</button><button class="btn-save" onclick="saveHoraire()">Anrejistre</button></div>
+</div></div>
+
+<!-- ═══ MODAL : SOUMETTRE DEVOIR ═══ -->
+<div class="mo" id="mo-soumettre"><div class="mo-box" style="max-width:500px">
+  <button class="mo-close" onclick="closeModal('mo-soumettre')">✕</button>
+  <div class="mo-title">Soumet devwa a</div>
+  <input type="hidden" id="soum-devoir-id">
+  <div id="soum-devoir-info" style="background:var(--bg);border-radius:8px;padding:12px;margin-bottom:14px;font-size:13px;color:var(--muted)"></div>
+  <div class="form-row">
+    <div class="fg full"><label>Repons ou / Travay ou *</label>
+      <textarea id="soum-texte" rows="5" style="width:100%;padding:10px;border:1.5px solid var(--border);border-radius:var(--rs);font-size:13px;resize:vertical" placeholder="Ekri repons ou oswa eksplike travay ou fè a..."></textarea>
+    </div>
+    <div class="fg full"><label>Lyen (Google Drive, etc.) — opsyonèl</label>
+      <input type="url" id="soum-lyen" placeholder="https://drive.google.com/...">
+    </div>
+  </div>
+  <div class="mo-foot">
+    <button class="btn-cancel" onclick="closeModal('mo-soumettre')">Anile</button>
+    <button class="btn-save" onclick="saveSoumission()">Voye ✉️</button>
+  </div>
+</div></div>
+
+<!-- ═══ SCRIPT PRINCIPAL ═══ -->
+<script src="js/plateforme.js"></script>
+
+<!-- ═══ CSS v25 ═══ -->
+<style>
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;transition:box-shadow .2s}
+.stat-card:hover{box-shadow:0 4px 16px rgba(0,32,159,.1)}
+.stat-num{font-size:24px;font-weight:700;color:var(--text);line-height:1}
+.stat-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;transition:box-shadow .2s}
+.card:hover{box-shadow:0 4px 16px rgba(0,32,159,.1)}
+.card-icon{font-size:32px;margin-bottom:10px}
+.nav-sep{padding:10px 18px 4px;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:600}
+.badge-recu{display:inline-block;background:var(--blue);color:#fff;border-radius:4px;padding:2px 8px;font-size:11px;font-weight:600}
+.notif-item:hover{border-color:var(--blue)!important}
+.mo-lg{max-width:660px!important;width:96%!important}
+</style>
+
+<!-- ═══ MODAL PAIEMENT ═══ -->
+<div class="mo" id="mo-paiement"><div class="mo-box"><button class="mo-close" onclick="closeModal('mo-paiement')">&#x2715;</button>
+  <div class="mo-title" data-i18n="frais.add_title">Enregistrer un paiement</div>
+  <input type="hidden" id="paiement-id-edit">
+  <div class="mo-body">
+    <div class="fg full"><label data-i18n="frais.eleve">Élève *</label><select id="p-eleve-sel" class="search-inp" style="width:100%"><option value="">-- Sélectionner --</option></select></div>
+    <div class="fg"><label data-i18n="frais.type">Type *</label><select id="p-type-sel" class="search-inp" style="width:100%">
+      <option>Inscription</option><option>Mensualite</option><option>Frais examen</option><option>Transport</option><option>Autre</option>
+    </select></div>
+    <div class="fg"><label data-i18n="frais.montant">Montant (HTG) *</label><input type="number" id="p-montant" class="search-inp" placeholder="5000" min="0"></div>
+    <div class="fg"><label data-i18n="frais.date">Date *</label><input type="date" id="p-date" class="search-inp"></div>
+    <div class="fg"><label data-i18n="frais.mode">Mode de paiement</label><select id="p-mode" class="search-inp">
+      <option>Cash</option><option>Mobile Money</option><option>Virement bancaire</option><option>Cheque</option>
+    </select></div>
+    <div class="fg full"><label data-i18n="frais.note">Note</label><input id="p-note" class="search-inp" placeholder="Optionnel"></div>
+  </div>
+  <div class="mo-foot"><button class="btn-cancel" onclick="closeModal('mo-paiement')" data-i18n="btn.cancel">Annuler</button><button class="btn-save" onclick="savePaiement()" data-i18n="btn.save">Enregistrer</button></div>
+</div></div>
+
+<!-- ═══ MODAL EVENEMENT ═══ -->
+<div class="mo" id="mo-evenement"><div class="mo-box"><button class="mo-close" onclick="closeModal('mo-evenement')">&#x2715;</button>
+  <div class="mo-title" data-i18n="cal.add_event">Ajouter un evenement</div>
+  <input type="hidden" id="evenement-id-edit">
+  <div class="mo-body">
+    <div class="fg full"><label data-i18n="cal.titre">Titre *</label><input id="ev-titre" class="search-inp" style="width:100%" placeholder="Ex: Examens de trimestre"></div>
+    <div class="fg"><label data-i18n="cal.date_debut">Date debut *</label><input type="date" id="ev-debut" class="search-inp"></div>
+    <div class="fg"><label data-i18n="cal.date_fin">Date fin</label><input type="date" id="ev-fin" class="search-inp"></div>
+    <div class="fg"><label data-i18n="cal.type">Type</label><select id="ev-type-sel" class="search-inp">
+      <option>Academique</option><option>Examen</option><option>Conge</option><option>Reunion</option><option>Fete nationale</option><option>Ceremonie</option><option>Autre</option>
+    </select></div>
+    <div class="fg"><label data-i18n="cal.couleur">Couleur</label><input type="color" id="ev-couleur" value="#00209F" style="height:36px;width:60px;border:none;cursor:pointer;border-radius:6px"></div>
+    <div class="fg full"><label data-i18n="cal.description">Description</label><textarea id="ev-desc" class="search-inp" rows="2" style="width:100%;resize:vertical"></textarea></div>
+  </div>
+  <div class="mo-foot"><button class="btn-cancel" onclick="closeModal('mo-evenement')" data-i18n="btn.cancel">Annuler</button><button class="btn-save" onclick="saveEvenement()" data-i18n="btn.save">Enregistrer</button></div>
+</div></div>
+
+<!-- ═══ MODAL CONTRAT RH ═══ -->
+<div class="mo" id="mo-contrat"><div class="mo-box"><button class="mo-close" onclick="closeModal('mo-contrat')">&#x2715;</button>
+  <div class="mo-title" data-i18n="rh.add_contrat">Nouveau contrat</div>
+  <input type="hidden" id="contrat-id-edit">
+  <div class="mo-body">
+    <div class="fg full"><label data-i18n="rh.enseignant">Enseignant *</label><select id="ct-ens-sel" class="search-inp" style="width:100%"><option value="">-- Sélectionner --</option></select></div>
+    <div class="fg"><label data-i18n="rh.type_contrat">Type</label><select id="ct-type" class="search-inp">
+      <option>Titulaire</option><option>Vacataire</option><option>Contractuel</option><option>Benevole</option>
+    </select></div>
+    <div class="fg"><label data-i18n="rh.matiere">Matière</label><input id="ct-matiere" class="search-inp" placeholder="Ex: Mathematiques"></div>
+    <div class="fg"><label data-i18n="rh.heures">Heures / semaine</label><input type="number" id="ct-heures" class="search-inp" value="18" min="1" max="40"></div>
+    <div class="fg"><label data-i18n="rh.salaire">Salaire (HTG)</label><input type="number" id="ct-salaire" class="search-inp" value="20000" min="0"></div>
+    <div class="fg"><label data-i18n="rh.date_debut">Date debut</label><input type="date" id="ct-debut" class="search-inp"></div>
+    <div class="fg"><label data-i18n="rh.date_fin">Date fin</label><input type="date" id="ct-fin" class="search-inp"></div>
+  </div>
+  <div class="mo-foot"><button class="btn-cancel" onclick="closeModal('mo-contrat')" data-i18n="btn.cancel">Annuler</button><button class="btn-save" onclick="saveContrat()" data-i18n="btn.save">Enregistrer</button></div>
+</div></div>
+
+<!-- ═══ MODAL RESSOURCE BIBLIOTHEQUE ═══ -->
+<div class="mo" id="mo-ressource"><div class="mo-box"><button class="mo-close" onclick="closeModal('mo-ressource')">&#x2715;</button>
+  <div class="mo-title" data-i18n="bib.add_title">Ajouter une ressource</div>
+  <input type="hidden" id="ressource-id-edit">
+  <div class="mo-body">
+    <div class="fg full"><label data-i18n="bib.titre">Titre *</label><input id="rs-titre" class="search-inp" style="width:100%" placeholder="Ex: Cours de Mathematiques 6eme"></div>
+    <div class="fg"><label data-i18n="bib.type">Type</label><select id="rs-type" class="search-inp">
+      <option>PDF</option><option>Document</option><option>Video</option><option>Presentation</option><option>Lien</option>
+    </select></div>
+    <div class="fg"><label data-i18n="bib.classe">Classe</label><select id="rs-classe" class="search-inp" style="width:100%"><option value="">-- Toutes --</option></select></div>
+    <div class="fg"><label data-i18n="bib.matiere">Matière</label><select id="rs-matiere" class="search-inp" style="width:100%"><option value="">-- Generale --</option></select></div>
+    <div class="fg full"><label data-i18n="bib.lien">Lien (URL) *</label><input id="rs-lien" class="search-inp" style="width:100%" placeholder="https://drive.google.com/..."></div>
+    <div class="fg full"><label data-i18n="bib.description">Description</label><textarea id="rs-desc" class="search-inp" rows="2" style="width:100%;resize:vertical"></textarea></div>
+  </div>
+  <div class="mo-foot"><button class="btn-cancel" onclick="closeModal('mo-ressource')" data-i18n="btn.cancel">Annuler</button><button class="btn-save" onclick="saveRessource()" data-i18n="btn.save">Enregistrer</button></div>
+</div></div>
+
+<!-- ═══ MODAL RECU ═══ -->
+<div class="mo" id="mo-recu"><div class="mo-box mo-lg"><button class="mo-close" onclick="closeModal('mo-recu')">&#x2715;</button>
+  <div class="mo-title" data-i18n="frais.recu_title">Reçu de paiement</div>
+  <div id="recu-content" style="padding:18px"></div>
+  <div class="mo-foot"><button class="btn-cancel" onclick="closeModal('mo-recu')" data-i18n="btn.close">Fermer</button><button class="btn-save" onclick="imprimerRecu()" data-i18n="btn.print">Imprimer</button></div>
+</div></div>
+
+</body>
+</html>           

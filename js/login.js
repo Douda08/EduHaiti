@@ -1,0 +1,25 @@
+/*!
+ * ╔══════════════════════════════════════════════════════════════╗
+ * ║           © 2026 Jameson Dominique — Tous droits réservés          ║
+ * ║  EduHaïti — Plateforme de Gestion Scolaire                 ║
+ * ║  Propriétaire exclusif : Jameson Dominique                     ║
+ * ║  Contact : jddominique0899@gmail.com                          ║
+ * ╠══════════════════════════════════════════════════════════════╣
+ * ║  AVERTISSEMENT LÉGAL — PROPRIÉTÉ INTELLECTUELLE              ║
+ * ║  Ce code source, son design, son architecture et sa logique  ║
+ * ║  sont la propriété exclusive de Jameson Dominique.            ║
+ * ║  Toute reproduction, copie, distribution ou utilisation      ║
+ * ║  sans autorisation écrite préalable est strictement interdite║
+ * ║  et constitue une violation de la loi sur le droit d'auteur. ║
+ * ╚══════════════════════════════════════════════════════════════╝
+ */
+var DEMO_ACCOUNTS = { 'admin@plateforme.ht': { utilisateur_id:1, role:'super_admin', nom:'DOMINIQUE', prenom:'Jameson', tenant_id:null, nom_ecole:'Super Administrateur', pwd:'Edu2026!' }, 'directeur@ndj.edu.ht': { utilisateur_id:2, role:'directeur', nom:'LAURENT', prenom:'Pierre', tenant_id:1, nom_ecole:'Notre Dame de Jacmel', pwd:'Edu2026!' }, 'secretaire@ndj.edu.ht': { utilisateur_id:3, role:'secretaire', nom:'JOSEPH', prenom:'Marie', tenant_id:1, nom_ecole:'Notre Dame de Jacmel', pwd:'Edu2026!' }, 'jcadet@ndj.edu.ht': { utilisateur_id:4, role:'enseignant', nom:'CADET', prenom:'Jacques', tenant_id:1, nom_ecole:'Notre Dame de Jacmel', pwd:'Edu2026!' }, 'pparent@ndj.edu.ht': { utilisateur_id:6, role:'parent', nom:'PARENT', prenom:'Paul', tenant_id:1, nom_ecole:'Notre Dame de Jacmel', pwd:'Edu2026!', eleve_id:1 }, 'djameson@ndj.edu.ht': { utilisateur_id:7, role:'eleve', nom:'JAMESON', prenom:'Dominique', tenant_id:1, nom_ecole:'Notre Dame de Jacmel', pwd:'Edu2026!', eleve_id:1 }, 'dir@lpg.edu.ht': { utilisateur_id:8, role:'directeur', nom:'GUERRIER', prenom:'Philippe', tenant_id:2, nom_ecole:'Lycee Philippe Guerrier de Jacmel', pwd:'Edu2026!' }, 'sec@lpg.edu.ht': { utilisateur_id:9, role:'secretaire', nom:'CADET', prenom:'Nadia', tenant_id:2, nom_ecole:'Lycee Philippe Guerrier de Jacmel', pwd:'Edu2026!' } }; 
+function fillDemo(email, pwd) { document.getElementById('email').value = email; document.getElementById('mot_de_passe').value = pwd || 'Edu2026!'; setTimeout(function() { document.getElementById('login-form').dispatchEvent(new Event('submit')); }, 150); } 
+function setLoading(on) { var btn = document.getElementById('btn-submit'); var spinner = document.getElementById('spinner'); if (btn) { btn.disabled = on; btn.style.opacity = on ? '.7' : '1'; } if (spinner) { spinner.style.display = on ? 'inline-block' : 'none'; } } 
+function showAlert(msg, type) { var box = document.getElementById('alert-box'); box.textContent = msg; box.className = type || 'error'; box.style.display = 'block'; } 
+function _saveSession(user, offline) { var token = offline ? ('demo-jwt-' + (user.utilisateur_id || user.id || 0)) : 'firebase-auth'; sessionStorage.setItem('edu_user', JSON.stringify(user)); sessionStorage.setItem('edu_token', token); } 
+function tryFirebaseLogin(email, pwd) { return new Promise(function(resolve, reject) { if (!window.FB_LOGIN) { reject(new Error('Firebase non disponible')); return; } FB_LOGIN.signIn(email, pwd) .then(function(cred) { return FB_LOGIN.getDoc(cred.user.uid); }) .then(function(snap) { if (!snap.exists()) throw new Error('Profil Firestore introuvable.'); resolve(Object.assign({ id: snap.id, firebase_uid: snap.id }, snap.data())); }) .catch(reject); }); } 
+function simulateOfflineLogin(email, pwd) { var entry = DEMO_ACCOUNTS[email.toLowerCase().trim()]; if (entry && entry.pwd === pwd) { var user = Object.assign({}, entry); delete user.pwd; _saveSession(user, true); setLoading(false); sessionStorage.removeItem('_loginPending'); showAlert('Bienvenue ' + user.prenom + ' ' + user.nom + ' ! (Mode demo)', 'success'); setTimeout(function() { window.location.href = 'plateforme.html'; }, 700); } else { setLoading(false); sessionStorage.removeItem('_loginPending'); showAlert('Email ou mot de passe incorrect. Utilisez un compte demo ci-dessous.'); } } 
+document.getElementById('login-form').addEventListener('submit', function(e) { e.preventDefault(); var email = document.getElementById('email').value.trim(); var pwd = document.getElementById('mot_de_passe').value; setLoading(true); document.getElementById('alert-box').style.display = 'none'; sessionStorage.setItem('_loginPending', '1'); 
+ tryFirebaseLogin(email, pwd) .then(function(user) { _saveSession(user, false); setLoading(false); sessionStorage.removeItem('_loginPending'); showAlert('Bienvenue ' + (user.prenom || '') + ' ' + (user.nom || '') + ' !', 'success'); setTimeout(function() { window.location.href = 'plateforme.html'; }, 700); }) .catch(function() { 
+ simulateOfflineLogin(email, pwd); }); });

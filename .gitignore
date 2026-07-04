@@ -1,0 +1,26 @@
+# Variables d'environnement (NE JAMAIS POUSSER SUR GITHUB)
+.env
+.env.local
+.env.production
+
+# Dépendances Node (si jamais)
+node_modules/
+npm-debug.log*
+
+# Fichiers systèmes
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Fichiers éditeurs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build outputs
+dist/
+build/
+
+# Logs
+*.log

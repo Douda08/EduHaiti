@@ -1,0 +1,60 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║         LICENCE PROPRIÉTAIRE — TOUS DROITS RÉSERVÉS                        ║
+║         EduHaïti — Plateforme de Gestion Scolaire Multi-Établissements     ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+Copyright © 2026 Jameson Dominique
+Contact : jddominique0899@gmail.com
+
+═══════════════════════════════════════════════════════════════════════════════
+PROPRIÉTAIRE EXCLUSIF
+═══════════════════════════════════════════════════════════════════════════════
+
+Ce logiciel, incluant l'ensemble de son code source, son design, son
+architecture, ses interfaces utilisateur, ses bases de données, ses schémas,
+sa logique métier, ses traductions (français/créole haïtien), ses graphiques,
+ses icônes, ses couleurs et toute autre composante créative, est la propriété
+intellectuelle exclusive de Jameson Dominique.
+
+═══════════════════════════════════════════════════════════════════════════════
+DROITS ACCORDÉS
+═══════════════════════════════════════════════════════════════════════════════
+
+Aucune licence d'utilisation, de copie, de modification, de fusion, de
+publication, de distribution, de sous-licence ou de vente n'est accordée
+sans autorisation écrite et signée du propriétaire.
+
+═══════════════════════════════════════════════════════════════════════════════
+INTERDICTIONS STRICTES
+═══════════════════════════════════════════════════════════════════════════════
+
+Il est strictement interdit de :
+
+  1. Copier, reproduire ou dupliquer tout ou partie de ce logiciel
+  2. Modifier, adapter ou créer des œuvres dérivées
+  3. Distribuer, vendre, louer ou transférer ce logiciel à des tiers
+  4. Utiliser ce logiciel à des fins commerciales sans autorisation
+  5. Supprimer ou modifier les mentions de copyright
+  6. Faire de l'ingénierie inverse (reverse engineering)
+  7. Utiliser le design ou l'interface comme base d'un autre projet
+  8. Soumettre ce code à un système d'IA ou d'apprentissage automatique
+
+═══════════════════════════════════════════════════════════════════════════════
+SANCTIONS LÉGALES
+═══════════════════════════════════════════════════════════════════════════════
+
+Toute violation de cette licence expose son auteur à des poursuites civiles
+et pénales conformément aux lois haïtiennes et internationales sur le droit
+d'auteur (Loi haïtienne sur la propriété intellectuelle, Convention de Berne,
+Accord ADPIC/TRIPS).
+
+═══════════════════════════════════════════════════════════════════════════════
+CONTACT POUR AUTORISATION
+═══════════════════════════════════════════════════════════════════════════════
+
+Pour toute demande d'utilisation, de partenariat ou de licence commerciale :
+
+  Jameson Dominique
+  Email : jddominique0899@gmail.com
+
+Haïti, 2026. Tous droits réservés.
