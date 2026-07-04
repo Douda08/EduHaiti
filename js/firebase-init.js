@@ -13,7 +13,7 @@
  * ║  et constitue une violation de la loi sur le droit d'auteur. ║
  * ╚══════════════════════════════════════════════════════════════╝
  */
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js'; import { getAnalytics } from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-analytics.js'; import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js'; import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, where, orderBy, serverTimestamp } from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js'; 
+import { initializeApp } from ('https://www.gstatic.com/firebasejs/'+"12."+"15.0"+'/firebase-app.js'); import { getAnalytics } from ('https://www.gstatic.com/firebasejs/'+"12."+"15.0"+'/firebase-analytics.js'); import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from ('https://www.gstatic.com/firebasejs/'+"12."+"15.0"+'/firebase-auth.js'); import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, where, orderBy, serverTimestamp } from ('https://www.gstatic.com/firebasejs/'+"12."+"15.0"+'/firebase-firestore.js'); 
 if (!window.FIREBASE_CONFIG) { console.error('EduHaïti : window.FIREBASE_CONFIG manquant — chargez js/firebase-config.js avant ce module.'); } const firebaseConfig = window.FIREBASE_CONFIG; 
 const app = initializeApp(firebaseConfig); const auth = getAuth(app); const db = getFirestore(app); try { getAnalytics(app); } catch (_) { } 
 window.FB = { app, auth, db, ready: true, 

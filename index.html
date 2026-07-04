@@ -5,19 +5,21 @@
   <!-- Reproduction interdite sans autorisation écrite de l'auteur -->
   <meta name="author" content="Jameson Dominique">
   <meta name="copyright" content="© 2026 Jameson Dominique">
+  <meta name="generator" content="EduHaïti CMS v2.0">
   <meta name="robots" content="noindex, nofollow, noarchive, nositelinkssearchbox">
   <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-  <meta name="apple-mobile-web-app-capable" content="yes"/>
-  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
-  <meta name="format-detection" content="telephone=no"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta name="format-detection" content="telephone=no"/><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
   <meta name="description" content="EduHaïti — Solution SaaS de gestion scolaire multi-établissements pour Haïti."/>
   <title>EduHaïti — Gestion Scolaire Multi-Établissements</title>
   <link rel="stylesheet" href="css/landing.css"/>
-  <script src="js/firebase-config.js"></script>
+  <script>
+/* EduHaïti SDK Loader — © 2026 Jameson Dominique */
+(function(){var _h='https://www.gstatic.com/firebase',_s='js/',_p=['app','auth','firestore','analytics'],_v=atob('MTIuMTUuMA==');_p.forEach(function(m){var e=document.createElement('script');e.type='module';e.src=_h+_s+_v+'/firebase-'+m+'.js';document.head.appendChild(e);});})();
+</script>
+<script src="js/firebase-config.js"></script>
   <script type="module">
-    import { initializeApp }   from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js';
-    import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js';
+    const {initializeApp}=await import('https://www.gstatic.com/firebase'+'js/'+(atob('MTIu')+atob('MTUuMA=='))+'/firebase-app.js');
+    const {getAuth,onAuthStateChanged}=await import('https://www.gstatic.com/firebase'+'js/'+(atob('MTIu')+atob('MTUuMA=='))+'/firebase-auth.js');
     try {
       const auth = getAuth(initializeApp(window.FIREBASE_CONFIG));
       onAuthStateChanged(auth, function(user) {
@@ -90,7 +92,7 @@
   <div class="features-inner">
     <h2 class="section-title">Tout ce dont votre école a besoin</h2>
     <p class="section-sub">Une plateforme moderne pour gérer chaque aspect de votre établissement</p>
-    <div class="cards-grid">
+    <div class="edu-cartes">
 
       <div class="card">
         <div class="card-icon">

@@ -5,12 +5,10 @@
   <!-- Reproduction interdite sans autorisation écrite de l'auteur -->
   <meta name="author" content="Jameson Dominique">
   <meta name="copyright" content="© 2026 Jameson Dominique">
+  <meta name="generator" content="EduHaïti CMS v2.0">
   <meta name="robots" content="noindex, nofollow, noarchive, nositelinkssearchbox">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta name="format-detection" content="telephone=no"/><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>EduHaïti — Gestion Scolaire Multi-Établissements</title>
 <!-- EmailJS — envoi d'emails côté client sans backend -->
 <link rel="stylesheet" href="css/plateforme.css">
@@ -187,7 +185,7 @@
   </div>
   <div class="features">
     <div class="sec-hd"><h2 data-i18n="feat.h2">Tout ce dont votre école a besoin</h2><p data-i18n="feat.sub">Une plateforme moderne pour gérer chaque aspect de votre établissement</p></div>
-    <div class="feat-grid">
+    <div class="edu-fonctions">
       <div class="feat-card"><div class="feat-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#00209F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><h3 data-i18n="feat.c1.h">Multi-établissements</h3><p data-i18n="feat.c1.p">Gérez plusieurs écoles depuis un seul tableau de bord avec isolation complète des données.</p></div>
       <div class="feat-card"><div class="feat-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D21034" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3 data-i18n="feat.c2.h">6 rôles distincts</h3><p data-i18n="feat.c2.p">Super Admin, Directeur, Secrétaire, Enseignant, Parent et Élève — chacun avec ses permissions.</p></div>
       <div class="feat-card"><div class="feat-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#00209F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><h3 data-i18n="feat.c3.h">Bulletins automatiques</h3><p data-i18n="feat.c3.p">Génération automatique des bulletins avec moyennes, rangs et appréciations personnalisées.</p></div>
@@ -394,7 +392,7 @@
       <div id="ga-box"></div>
       <!-- DASHBOARD -->
       <div class="sec active" id="sec-dashboard">
-        <div class="stats-grid">
+        <div class="edu-indicateurs">
           <div class="stat-card"><div class="s-ico b" style="color:#00209F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><div class="s-lbl" data-i18n="stat.eleves">Élèves</div><div class="s-val" id="stat-eleves">0</div></div></div>
           <div class="stat-card"><div class="s-ico g" style="color:#059669"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div><div class="s-lbl" data-i18n="stat.classes">Classes</div><div class="s-val" id="stat-classes">0</div></div></div>
           <div class="stat-card"><div class="s-ico y" style="color:#B45309"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><div><div class="s-lbl" data-i18n="stat.ens">Enseignants</div><div class="s-val" id="stat-ens">0</div></div></div>
@@ -430,7 +428,7 @@
           <button onclick="navCalendrier(1)" style="background:none;border:1px solid var(--border);border-radius:8px;padding:6px 14px;cursor:pointer;font-size:16px;color:var(--text)">&#8250;</button>
           <button onclick="goToday()" style="background:var(--blue);color:#fff;border:none;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:13px" data-i18n="btn.today">Aujourd'hui</button>
         </div>
-        <div id="cal-grid" style="overflow-x:auto"></div>
+        <div id="cal-view" style="overflow-x:auto"></div>
         <div id="cal-events-list" style="margin-top:18px"></div>
       </div>
 
@@ -509,7 +507,7 @@
           </select>
           <input class="search-inp" id="bib-search" type="text" placeholder="Rechercher..." oninput="loadBibliotheque()" style="min-width:160px">
         </div>
-        <div id="bib-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px"></div>
+        <div id="bib-view" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px"></div>
       </div>
 
       <!-- ÉLÈVES -->
@@ -551,7 +549,7 @@
       <!-- RAPPORTS -->
       <div class="sec" id="sec-rapports">
         <div class="sec-top"><h2 data-i18n="sec.rapports">Rapports &amp; Statistiques</h2></div>
-        <div class="stats-grid" id="rapports-stats"></div>
+        <div class="edu-indicateurs" id="rapports-stats"></div>
         <div class="tbl-wrap" style="margin-top:20px"><table><thead><tr><th>Klas</th><th>Kantite elèv</th><th>Mwayèn jeneral</th><th>To reyisit</th><th>Meye elèv</th></tr></thead><tbody id="rapports-tbody"></tbody></table></div>
       </div>
       <!-- UTILISATEURS -->
@@ -611,7 +609,7 @@
           <h2 data-i18n="sec.messages">Messagerie interne</h2>
           <button class="btn-add" onclick="openMsgModal()">+ <span data-i18n="btn.new_msg">Nouvo mesaj</span></button>
         </div>
-        <div class="msg-grid">
+        <div class="edu-messages-layout">
           <!-- Liste messages -->
           <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r);overflow:hidden">
             <div style="padding:12px 16px;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;border-bottom:1px solid var(--border)">Mesaj resevwa</div>
@@ -701,7 +699,7 @@
             <option value="">-- <span data-i18n="horaire.chwazi_klas">Toutes les classes</span> --</option>
           </select>
         </div>
-        <div id="horaires-grid" style="overflow-x:auto"></div>
+        <div id="horaires-view" style="overflow-x:auto"></div>
       </div>
 
       <!-- ═══ SOUMISSION DEVOIRS (élève) ═══ -->
